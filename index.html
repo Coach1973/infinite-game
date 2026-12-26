@@ -794,7 +794,7 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
   </div>
   <div class="declare-grid">
    <div>
-    <div class="photo decl-img"><img class="fade" data-slot="IMG-016" src="images/img-016.webp" width="1000" height="750" loading="lazy" decoding="async" alt="一支燃燒的火炬，下方放著一張寫滿字的宣言卡"></div>
+    <div class="photo decl-img"><img class="fade" data-slot="IMG-016" src="images/img-016.webp" width="1000" height="750" loading="lazy" decoding="async" alt="一支燃燒的火炬，旁邊放著一張等待寫下的宣言卡"></div>
     <div class="fld"><label for="dName">你的名字</label><input id="dName" type="text" placeholder="一位無限玩家" autocomplete="name"></div>
     <div class="fld"><label for="dGame">你想玩一輩子的遊戲</label><input id="dGame" type="text" placeholder="讓合作發生"></div>
     <div class="fld"><label for="dWho">你想邀請的共玩者</label><input id="dWho" type="text" placeholder="志同道合的共玩者"></div>
@@ -1045,10 +1045,10 @@ $('#labAdd').addEventListener('click',()=>{if(players<12)players++;drawLab();sta
 /* ---------- CASES ---------- */
 const cases=[
  ['克里斯汀生同學會','哈佛商學院教授克萊頓・克里斯汀生觀察：同學都是商界精英，20 年後同學會，不少人婚姻破裂、有人甚至入獄。','他們不是輸家，恰恰是有限遊戲的頂級贏家。終點詛咒：登上山頂，山頂上什麼都沒有，快感只來自「即將贏」，贏完就消退，只能找下一個對手，像在跑步機上越跑越快、位置從未改變。','IMG-006','img-006','夜晚聚會的剪影，桌上一座金色獎盃'],
- ['市場部朋友拍故事','大公司市場部，工作就是完成季度銷售指標，頭銜與 KPI 把人框得死死的。','他用業餘時間訪談老工程師，把快被遺忘的創業故事拍成短片放上內部論壇，點燃老員工初心、也讓客戶看見。最後公司專門成立部門，讓他負責企業文化與品牌故事——他沒有在頭銜裡玩，他與邊界遊戲，創造了新遊戲。','IMG-007','img-007','一卷底片投影出兩個正在對話的人影'],
+ ['市場部朋友拍故事','大公司市場部，工作就是完成季度銷售指標，頭銜與 KPI 把人框得死死的。','他用業餘時間訪談老工程師，把快被遺忘的創業故事拍成短片放上內部論壇，點燃老員工初心、也讓客戶看見。最後公司專門成立部門，讓他負責企業文化與品牌故事——他沒有在頭銜裡玩，他與邊界遊戲，創造了新遊戲。','IMG-007','img-007','工坊裡，年輕人架著相機訪談一位老工程師'],
  ['米其林廚師','有限廚師的人生目標是<span class="nw">米其林三星</span>，照評判標準設計菜品，為維持榮譽戰戰兢兢，菜是做給評委的。','無限廚師只探索<wbr>食物的可能性、透過美食<wbr>與食客連結：今天<wbr>路邊小館，明天進山研究<wbr>沒人認識的香料。不是追求「天才廚師」的頭銜，而是所作所為讓他成為天才。','IMG-008','img-008','一盤冒著熱氣、撒滿各色香料的料理'],
  ['SpaceX 與馬斯克','把太空產業玩成打敗波音、空客的有限戰役，價格戰耗盡元氣，死得很快。','他的目標是讓人類成為跨行星物種——一個沒有終點的事業，吸引全世界人才一起參與。這是吸引共玩者的無限賽局。','IMG-009','img-009','火箭在星空與地平線之間升空'],
- ['婚姻辯論','爭吵時用更巧妙的言辭、更確鑿的證據證明自己對、對方錯，終於把對方駁得啞口無言。','你贏了，房間卻瀰漫冰冷的沉默，每次勝利都在消耗信任。婚姻沒有冠軍，它的目的是讓關係持續、讓愛繼續流動。','IMG-010','img-010','暖色燈光下，兩個人影之間連著一道弧線'],
+ ['婚姻辯論','爭吵時用更巧妙的言辭、更確鑿的證據證明自己對、對方錯，終於把對方駁得啞口無言。','你贏了，房間卻瀰漫冰冷的沉默，每次勝利都在消耗信任。婚姻沒有冠軍，它的目的是讓關係持續、讓愛繼續流動。','IMG-010','img-010','暖燈下，兩人分坐沙發兩端，其中一人先伸出手'],
  ['蘇格拉底與梵谷','用有限計分牌看：蘇格拉底沒贏過辯論冠軍，梵谷生前只賣出一幅畫，兩個人都「輸」了。','用無限視角看：一個開啟兩千年哲學對話，一個留下新的視覺語言。他們沒有終結遊戲，而是邀請更多人加入——這正是文明進步的樣子。','IMG-011','img-011','古典石柱旁，一朵向日葵被旋轉的筆觸環繞']];
 $('#caseGrid').insertAdjacentHTML('beforeend',cases.map((c,i)=>`<div class="case up" tabindex="0" role="button" aria-pressed="false" aria-label="${c[0]}，點按翻面">
 <div class="inner"><div class="face front"><div class="ph"><img class="fade" data-slot="${c[3]}" src="images/${c[4]}.webp" width="1000" height="750" loading="lazy" decoding="async" alt="${c[5]}"></div><div class="txt"><span><span class="tag fin">有限劇本</span></span><h3>${c[0]}</h3><p>${c[1]}</p><p class="hint">點我看無限破局 →</p></div></div>
