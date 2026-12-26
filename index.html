@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無限賽局 — 市場那麼大，唯有合作拿得下</title>
+<meta name="description" content="有限遊戲以取勝為目的，無限賽局以延續為目的。互動體驗下棋與跳舞、邊界實驗室、賽局體質診斷與宣言產生器。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:"Noto Sans TC",sans-serif;font-size:22px;line-height:1.75;color:#173a3a;background:#fff8ec;word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip}
+.nw{white-space:nowrap}small,span{font-size:inherit}img{max-width:100%;height:auto}
+@media(max-width:560px){body{word-break:normal;overflow-wrap:anywhere}}
+:root{--teal:#0b6b63;--deep:#083f46;--gold:#e9a13b;--coral:#ef6a5a;--cream:#fff8ec;--ink:#173a3a;--gray:#5b6b6b;--card:#fffdf7}
+#progress{position:fixed;top:0;left:0;height:6px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold),var(--coral));z-index:99}
+header{position:sticky;top:0;z-index:90;background:rgba(255,248,236,.96);backdrop-filter:blur(8px);border-bottom:3px solid #f2d9ae}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.brand{font-weight:900;font-size:26px;color:var(--deep);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--coral);font-size:30px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:20px;font-weight:700;padding:8px 10px;border-radius:999px}
+.links a:hover{background:#ffe9c4}
+#burger{display:none;margin-left:auto;font-size:28px;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:4px 16px;cursor:pointer}
+@media(max-width:900px){.chess{width:240px;height:240px;opacity:.08;top:120px}#burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff8ec;flex-direction:column;padding:14px 20px;border-bottom:3px solid #f2d9ae}.links.open{display:flex}}
+section{padding:84px 20px;scroll-margin-top:84px;position:relative}
+.wrap{max-width:1180px;margin:auto;min-width:0}
+.kicker{color:var(--coral);font-weight:900;letter-spacing:.12em;font-size:20px}
+h1{font-size:clamp(44px,7vw,88px);line-height:1.15;margin:10px 0;font-weight:900}
+h2{font-size:clamp(34px,4.6vw,54px);line-height:1.3;margin:8px 0 18px;font-weight:900;color:var(--deep)}
+h3{font-size:28px;margin:0 0 10px;color:var(--deep)}
+p{margin:0 0 16px}.lead{font-size:25px}
+.grad{background:linear-gradient(90deg,var(--teal),var(--gold),var(--coral),var(--teal));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:220% 0}}
+.serif{font-family:"Noto Serif TC",serif}
+.btn{display:inline-block;border:0;cursor:pointer;font-size:21px;font-weight:900;padding:14px 28px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(11,107,99,.3)}
+.btn.gold{background:var(--gold);color:#4a2c00}.btn.coral{background:var(--coral)}
+.btn.ghost{background:#fff;color:var(--teal);border:3px solid var(--teal)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover::after{transform:translateX(120%)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid #f0dcb8;border-radius:24px;padding:28px;box-shadow:0 8px 24px rgba(120,80,20,.08);transition:transform .3s,box-shadow .3s;min-width:0}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(120,80,20,.16)}
+.reveal.pre{opacity:0;transform:translateY(34px)}
+.reveal{transition:opacity .8s,transform .8s}
+/* hero */
+.hero{padding-top:56px;background:radial-gradient(700px 420px at 85% 10%,#ffe3ae,transparent),radial-gradient(600px 400px at 5% 90%,#cdeee6,transparent),var(--cream);overflow:hidden}
+.chess{position:absolute;right:-60px;top:70px;width:420px;height:420px;opacity:.16;background:repeating-conic-gradient(#083f46 0 25%,#fff 0 50%) 0 0/84px 84px;transform:rotate(8deg);animation:chessmove 14s linear infinite;border-radius:24px}
+@keyframes chessmove{to{background-position:84px 84px}}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border-radius:20px;padding:18px;text-align:center;border:2px solid #f0dcb8}
+.stat b{display:block;font-size:44px;color:var(--teal);line-height:1.2}
+.marquee{overflow:hidden;max-width:100vw;contain:paint;background:var(--deep);color:#ffe9c4;padding:12px 0;font-weight:900;font-size:22px;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.type{min-height:76px;font-size:26px;font-weight:700;color:var(--teal)}
+/* orbit dance */
+.orbitbox{position:relative;width:min(520px,92vw);aspect-ratio:1;margin:10px auto}
+.orbit{position:absolute;inset:6%;border:3px dashed #e9c98a;border-radius:50%;animation:spin 46s linear infinite}
+.orbit:hover{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinback{to{transform:rotate(-360deg)}}
+.dancer{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:900;color:#fff;line-height:1.3;padding:8px}
+.dancer span{display:block;animation:spinback 46s linear infinite}
+.core{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd98a,var(--gold));display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:24px;color:#5a3600;padding:14px;box-shadow:0 0 0 14px rgba(233,161,59,.18),0 18px 40px rgba(233,161,59,.4);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+/* toggle */
+.switch{display:inline-flex;background:#e8ded0;border-radius:999px;padding:6px;gap:6px;flex-wrap:wrap}
+.switch button{border:0;cursor:pointer;font-size:21px;font-weight:900;padding:12px 26px;border-radius:999px;background:transparent;color:var(--ink)}
+.switch button.on-fin{background:#8a4b4b;color:#fff}.switch button.on-inf{background:var(--teal);color:#fff}
+.mode-fin .accent{color:#a03d3d}.mode-inf .accent{color:var(--teal)}
+.scene{transition:background .5s,border-color .5s}
+.mode-fin .scene{background:#f7ecec;border-color:#d9b3b3}
+.mode-inf .scene{background:#eaf7f2;border-color:#a8d8cc}
+.tag{display:inline-block;font-size:20px;font-weight:900;padding:4px 16px;border-radius:999px;background:#ffe9c4;color:#7a4d00}
+#whistle{font-size:26px;font-weight:900;color:#a03d3d;min-height:44px}
+/* lab */
+.lab{text-align:center}
+#labSvg{width:min(560px,94vw);height:auto}
+.labnum{font-size:30px;font-weight:900;color:var(--teal)}
+/* cases flip */
+.case .inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.case .face{backface-visibility:hidden}
+.case .back{position:absolute;inset:0;transform:rotateY(180deg);overflow:auto}
+.case.flipped .inner{transform:rotateY(180deg)}
+.case{min-height:430px}.case .inner{min-height:430px}
+.case .face{position:absolute;inset:0;overflow:auto}
+.case .front{background:linear-gradient(160deg,#fdf3e3,#f7e3e3)}
+.case .back{background:linear-gradient(160deg,#e6f6f0,#fff3d6)}
+/* dimensions */
+.dim{display:grid;grid-template-columns:170px 1fr 1fr;gap:0;border:2px solid #f0dcb8;border-radius:20px;overflow:hidden;margin-bottom:16px;background:#fff}
+.dim>div{padding:20px;min-width:0}
+.dim .dh{background:var(--deep);color:#ffe9c4;font-weight:900;font-size:24px;display:flex;align-items:center}
+.dim .df{background:#f9eeee}.dim .di{background:#eaf7f2}
+@media(max-width:900px){.dim{grid-template-columns:1fr}}
+/* gauges */
+.gauge{background:#eee2cf;border-radius:999px;height:34px;overflow:hidden;margin:8px 0 18px}
+.gauge i{display:block;height:100%;width:50%;border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.g1 i{background:linear-gradient(90deg,#b06a6a,#8a4b4b)}.g2 i{background:linear-gradient(90deg,var(--teal),#37b8a2)}
+.choice{display:block;width:100%;text-align:left;margin:10px 0;padding:16px 20px;font-size:21px;font-weight:700;border-radius:16px;border:3px solid #e5d3ae;background:#fff;cursor:pointer}
+.choice:hover{border-color:var(--gold)}.choice.sel{border-color:var(--teal);background:#eaf7f2}
+/* diagnosis */
+.q{margin-bottom:22px}.q legend{font-weight:900;font-size:24px;color:var(--deep)}
+fieldset{border:2px solid #f0dcb8;border-radius:20px;background:#fff;padding:20px}
+label.opt{display:block;padding:10px 14px;border-radius:12px;cursor:pointer}
+label.opt:hover{background:#fff3d6}input[type=radio]{width:24px;height:24px;accent-color:var(--teal)}
+#radar{width:min(480px,94vw);height:auto;display:block;margin:auto}
+/* rewrite */
+.rewrite{cursor:pointer}.rewrite .after{display:none;color:var(--teal);font-weight:900;font-size:24px}
+.rewrite.open .after{display:block}.rewrite.open .before{text-decoration:line-through;color:var(--gray)}
+/* form */
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font-size:21px;padding:14px 16px;border:3px solid #e5d3ae;border-radius:14px;font-family:inherit;background:#fff}
+label.f{display:block;font-weight:900;margin:16px 0 6px;color:var(--deep)}
+#declareCard{background:linear-gradient(150deg,#083f46,#0b6b63);color:#fff8ec;border-radius:28px;padding:36px;font-size:26px;line-height:1.9;box-shadow:0 24px 50px rgba(8,63,70,.35)}
+#declareCard b{color:#ffd98a}
+/* torch */
+.flame{width:90px;height:130px;margin:0 auto;background:radial-gradient(circle at 50% 78%,#fff3b0,#ffb340 42%,#ef6a5a 72%,transparent 74%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;animation:flick 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 0 34px rgba(255,170,60,.8))}
+@keyframes flick{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.09,1.16) rotate(2.5deg)}}
+.torchstick{width:26px;height:120px;margin:-8px auto 0;background:linear-gradient(#8a5a2b,#5f3c17);border-radius:10px}
+.dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:12px}
+.dots a{width:18px;height:18px;border-radius:50%;background:#d8c49c;border:3px solid #fff;display:block}
+.dots a.on{background:var(--coral);transform:scale(1.3)}
+@media(max-width:900px){.dots{display:none}}
+#toTop{position:fixed;right:20px;bottom:22px;z-index:85;width:62px;height:62px;border-radius:50%;border:0;background:var(--coral);color:#fff;font-size:30px;cursor:pointer;box-shadow:0 12px 26px rgba(239,106,90,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+#toTop.show{opacity:1;pointer-events:auto}
+footer{background:var(--deep);color:#ffe9c4;text-align:center;padding:44px 20px;font-size:20px;line-height:2}
+footer a{color:#ffd98a}
+.alt{background:#fdf1da}.alt2{background:#e9f5f0}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.timeline{grid-template-columns:1fr}}
+.tl{border-top:8px solid var(--gold);background:#fff;border-radius:0 0 20px 20px;padding:22px;box-shadow:0 8px 20px rgba(120,80,20,.08)}
+.tl b{font-size:32px;color:var(--coral)}
+.bigquote{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.5;color:var(--deep)}
+</style></head><body>
+<div id="progress"></div>
+<header><nav class="nav">
+<a class="brand" id="brandTop" href="#">無限賽局 <b>∞</b></a>
+<button id="burger" aria-label="開啟選單">☰</button>
+<div class="links" id="links">
+<a href="#os">作業系統</a><a href="#lab">邊界實驗室</a><a href="#cases">經典案例</a><a href="#dims">六維度</a><a href="#sim">情境模擬</a><a href="#diag">體質診斷</a><a href="#declare">我的宣言</a><a href="#join">加入遊戲</a>
+</div></nav></header>
+<nav class="dots" id="dots" aria-label="章節導覽"></nav>
+<main>
+<!-- HERO -->
+<section class="hero" id="top"><canvas id="particles"></canvas><div class="chess"></div>
+<div class="wrap grid2" style="align-items:center">
+<div>
+<div class="kicker">有限與無限的遊戲・互動思維專題</div>
+<h1>市場那麼大，<br><span class="grad">唯有合作拿得下。</span></h1>
+<p class="lead">你之所以精疲力竭，不是不夠努力，而是把一場本該無限玩下去的遊戲，玩成了必須分出輸贏的有限賽局。</p>
+<p class="type" id="typewriter">有限遊戲以取勝為目的，無限賽局以延續為目的。</p>
+<p><a class="btn coral" href="#os">切換我的人生作業系統</a> <a class="btn ghost" href="#diag">先測賽局體質</a></p>
+<div class="stats">
+<div class="stat"><b data-count="1986">1986</b>卡斯寫下這本小書</div>
+<div class="stat"><b data-count="100">100</b>多頁，薄如詩集</div>
+<div class="stat"><b data-count="10">10</b>年後還能不能上桌</div>
+<div class="stat"><b data-count="8">8</b>位共玩者圍圈起舞</div>
+</div></div>
+<div>
+<div class="orbitbox" aria-label="八位共玩者圍圈跳舞示意">
+<div class="orbit" id="orbit"></div>
+<div class="core">無限賽局<br>一起跳舞</div>
+</div>
+<p style="text-align:center;font-weight:700">有限像下棋，無限像跳舞：音樂停了換一首，舞伴走了再找一位，只要還想跳，舞會就不會結束。</p>
+</div></div></section>
+<div class="marquee"><div id="mq"></div></div>
+
+<!-- 源頭鏈 -->
+<section id="origin"><div class="wrap reveal">
+<div class="kicker">思想源頭</div><h2>一本一百多頁的小書，私下傳遍矽谷三十年</h2>
+<div class="timeline">
+<div class="tl"><b>1986</b><h3>詹姆斯・卡斯</h3><p>紐約大學宗教歷史學教授寫下《有限與無限的遊戲》，沒有行銷、沒有登上暢銷榜，卻被頂尖創業者私下傳閱。</p></div>
+<div class="tl"><b>推崇</b><h3>凱文・凱利</h3><p>《失控》作者說這是他讀過最重要的五本書之一，改變了他看待生活與宇宙的方式。</p></div>
+<div class="tl"><b>2019</b><h3>賽門・西奈克</h3><p>《無限賽局》把這套思維帶進企業：商業沒有終點，也沒有最終的贏家。</p></div>
+<div class="tl"><b>落地</b><h3>大樹教練</h3><p>資訊公開、人人知道也沒用，要先實際操作、有基礎才能玩。BNI 就是那個基礎框架：合作取代競爭，在這個環境裡玩無限遊戲。</p></div>
+</div>
+<p class="bigquote serif" style="margin-top:36px">「有限遊戲的玩家在邊界內遊戲，無限遊戲的玩家與邊界遊戲。」</p>
+<p>——詹姆斯・卡斯《有限與無限的遊戲》。沒有環境，帶著無限思維走進有限世界，只會曲高和寡、沒人跟你玩；先有場地與共玩者，思想才落得了地。</p>
+</div></section>
+
+<!-- OS 切換 -->
+<section id="os" class="alt mode-inf"><div class="wrap reveal">
+<div class="kicker">互動一・人生作業系統</div>
+<h2>同一天，切換兩套作業系統</h2>
+<p class="lead">有限思維為什麼難卸載？因為它給你兩樣東西：<b>確定感</b>（知道自己排第幾）和<b>身份感</b>（冠軍、學霸、百萬年薪的標籤）。切換看看，同一天會變成什麼意義。</p>
+<p><span class="switch" role="group" aria-label="作業系統切換">
+<button id="osFin" type="button">有限模式</button><button id="osInf" type="button" class="on-inf">無限模式</button></span></p>
+<p id="whistle"></p>
+<div class="grid3" id="osScenes"></div>
+<p style="margin-top:22px" class="bigquote">無限玩家不是佛系躺平，恰恰相反——他們往往更努力。差別只在：努力是為了結束遊戲，還是為了有能力繼續玩下去。</p>
+</div></section>
+
+<!-- 邊界實驗室 -->
+<section id="lab"><div class="wrap reveal lab">
+<div class="kicker">互動二・邊界實驗室</div>
+<h2>加一位玩家，邊界會怎樣？</h2>
+<p class="lead">有限遊戲的餅就這麼大，人越多、每個人分到的越小；無限賽局邀請更多人加入，邊界反而越玩越大。親手加人看看。</p>
+<p><span class="switch"><button id="labFin" type="button">有限：分餅</button><button id="labInf" type="button" class="on-inf">無限：擴邊界</button></span></p>
+<svg id="labSvg" viewBox="0 0 560 420" role="img" aria-label="邊界實驗室動畫">
+<circle id="labCircle" cx="280" cy="210" r="120" fill="#eaf7f2" stroke="#0b6b63" stroke-width="5" stroke-dasharray="12 8"/>
+<g id="labDots"></g>
+<text x="280" y="202" text-anchor="middle" font-size="30" font-weight="900" fill="#083f46" id="labCenter">共玩者</text>
+<text x="280" y="248" text-anchor="middle" font-size="24" fill="#0b6b63" id="labSub">邊界跟著長大</text>
+</svg>
+<p class="labnum" id="labInfo">目前 3 位玩家，每人空間指數 100</p>
+<p><button class="btn gold" id="labAdd" type="button">＋ 邀請一位共玩者</button>
+<button class="btn ghost" id="labReset" type="button">回到 3 位</button></p>
+<p>有限玩家消耗其他玩家，無限玩家被其他玩家滋養。前者是零和博弈，後者是共生演化——這筆隱性帳單，越晚意識到，利息越高。</p>
+</div></section>
+
+<!-- 案例 -->
+<section id="cases" class="alt2"><div class="wrap reveal">
+<div class="kicker">互動三・經典案例故事館</div>
+<h2>六個故事，兩種劇本</h2>
+<p class="lead">點卡片翻面：正面是有限劇本，背面是無限破局。</p>
+<div class="grid3" id="caseGrid"></div>
+</div></section>
+
+<!-- 六維度 -->
+<section id="dims"><div class="wrap reveal">
+<div class="kicker">六維度深度對照</div>
+<h2>從演員到詩人：底層思維全對照</h2>
+<div id="dimList"></div>
+<p class="bigquote">底層算法只有一句：有限玩家最大化單次收益，無限玩家最大化持續能力。在乎的不是這一局贏不贏，而是 <span class="grad">10 年後還能不能上桌</span>。</p>
+</div></section>
+
+<!-- 誤玩 -->
+<section id="misplay" class="alt"><div class="wrap reveal">
+<div class="kicker">最悲哀的誤會</div>
+<h2>把無限遊戲，誤當有限遊戲來玩</h2>
+<div class="grid2">
+<div class="card"><h3>婚姻辯論賽</h3><p>誰是婚姻的冠軍？沒有。可是我們把婚姻玩成一場場誰對誰錯的辯論，贏了道理、輸了信任——贏下每一場有限戰鬥，正在輸掉名為愛的無限賽局。</p></div>
+<div class="card"><h3>育兒軍備競賽</h3><p>補習、名校、第一名，把孩子當成父母的專案與 KPI。做父母真正的目標，是陪一個生命找到熱愛，建立能持續一生的信任。</p></div>
+<div class="card"><h3>內卷</h3><p>無數人擠在規則僵化、邊界清晰的有限遊戲裡拚命想贏，資源有限、玩家越來越多，只能投入更多時間做重複消耗的事，最後沒有贏家。</p></div>
+<div class="card"><h3>足球賽 vs 足球運動</h3><p>一場足球賽有白線、規則與終場哨，必須分勝負；足球這項運動本身沒有終點，規則不斷演化，只為吸引一代又一代人，讓遊戲更精彩地傳下去。</p></div>
+</div>
+<p style="margin-top:24px" class="lead">商業也一樣：一場價格戰想打敗所有對手，往往耗盡元氣；偉大的公司問的是「我們能不能創造一種值得做一輩子的價值」。貝佐斯說得直接：不關注競爭對手，關注客戶。</p>
+</div></section>
+
+<!-- 情境模擬 -->
+<section id="sim" class="alt2"><div class="wrap reveal">
+<div class="kicker">互動四・情境模擬</div>
+<h2>四個日常瞬間，你怎麼選？</h2>
+<p class="lead">每選一次，兩支儀表就動一次：短期控制感越滿，生命流動感往往越空。</p>
+<div class="grid2">
+<div id="simList"></div>
+<div class="card" style="align-self:start;position:sticky;top:100px">
+<h3>你的雙儀表</h3>
+<p><b>短期控制感</b>（贏下這一局）</p><div class="gauge g1"><i id="gControl"></i></div>
+<p><b>生命流動感</b>（讓遊戲繼續）</p><div class="gauge g2"><i id="gFlow"></i></div>
+<p id="simVerdict" style="font-weight:900;font-size:24px;color:var(--deep)">先選一個情境，看看儀表怎麼動。</p>
+<p>有限遊戲消耗時間，無限賽局創造時間：盼下課、盼下班、盼週末、盼退休，是把現在犧牲給未來；週日晚上的週一恐懼症，正是這種時間觀的症狀。與摯友徹夜長談忘了時間，那是時間被創造出來的樣子。</p>
+</div></div></div></section>
+
+<!-- 診斷 -->
+<section id="diag"><div class="wrap reveal">
+<div class="kicker">互動五・賽局體質診斷</div>
+<h2>六道題，測你的賽局體質</h2>
+<div class="grid2">
+<form id="diagForm"></form>
+<div class="card" style="align-self:start">
+<h3 style="text-align:center">體質雷達圖</h3>
+<canvas id="radar" width="480" height="440"></canvas>
+<p id="diagResult" style="font-weight:900;font-size:24px;color:var(--deep);text-align:center">答完六題，這裡會畫出你的雷達圖與判讀。</p>
+<p style="text-align:center"><button class="btn coral" id="diagBtn" type="button">畫出我的雷達圖</button></p>
+</div></div></div></section>
+
+<!-- 語言改寫 -->
+<section id="rewrite" class="alt"><div class="wrap reveal">
+<div class="kicker">互動六・語言改寫</div>
+<h2>把「終點」改寫成「方向」</h2>
+<p class="lead">點每一張卡：焦慮句翻成方向句。語言會重塑思維，終點變成方向，焦慮自動少一半。</p>
+<div class="grid3" id="rewriteGrid"></div>
+</div></section>
+
+<!-- 宣言 -->
+<section id="declare" class="alt2"><div class="wrap reveal">
+<div class="kicker">互動七・我的無限賽局宣言</div>
+<h2>寫下你的宣言，邀請共玩者</h2>
+<div class="grid2">
+<div class="card">
+<label class="f" for="dName">你的名字</label><input type="text" id="dName" placeholder="例：大樹">
+<label class="f" for="dGame">你想玩一輩子的遊戲</label><input type="text" id="dGame" placeholder="例：陪企業家把合作做大">
+<label class="f" for="dWho">你想邀請的共玩者</label><input type="text" id="dWho" placeholder="例：各行各業的實力派夥伴">
+<label class="f" for="dWhy">你為什麼而玩</label><input type="text" id="dWhy" placeholder="例：讓每個人都被看見、被滋養">
+<p style="margin-top:20px"><button class="btn gold" id="dMake" type="button">產生我的宣言卡</button>
+<button class="btn ghost" id="dCopy" type="button">複製宣言</button></p>
+<p id="copyMsg" style="font-weight:900;color:var(--teal)"></p>
+</div>
+<div id="declareCard">我是 <b>一位無限玩家</b>。<br>我玩的遊戲是 <b>讓合作發生</b>，<br>我想邀請 <b>志同道合的共玩者</b> 一起上桌，<br>因為 <b>市場那麼大，唯有合作拿得下</b>。<br>失敗只是數據點，意外是新大陸；<br>我不追求終點，我讓遊戲繼續。</div>
+</div>
+<div class="card" style="margin-top:28px">
+<h3>想把宣言變成真的合作？留下資料，一起上桌</h3>
+<form data-works-form data-slug="infinite-game" method="post">
+<label class="f" for="fName">姓名</label><input type="text" id="fName" name="name" required>
+<label class="f" for="fPhone">手機</label><input type="tel" id="fPhone" name="phone">
+<label class="f" for="fEmail">Email</label><input type="email" id="fEmail" name="email">
+<label class="f" for="fMsg">你想玩的無限賽局</label><textarea id="fMsg" name="message" rows="3"></textarea>
+<p style="margin-top:18px"><button class="btn coral" type="submit">送出，加入這場遊戲</button></p>
+</form></div>
+<p style="text-align:center;margin-top:28px"><button class="btn ghost" id="resetAll" type="button">一鍵清除重來（模擬・診斷・宣言）</button></p>
+<p id="resetMsg" style="text-align:center;font-weight:900;color:var(--teal)"></p>
+</div></section>
+
+<!-- 火炬與落地 -->
+<section id="join"><div class="wrap reveal" style="text-align:center">
+<div class="flame"></div><div class="torchstick"></div>
+<div class="kicker" style="margin-top:26px">死亡與火炬</div>
+<h2>死亡是唯一不可逾越的邊界，<br>我們能決定的，是交出什麼樣的火炬</h2>
+<p class="lead" style="max-width:860px;margin:0 auto 18px">蘇格拉底沒有贏過任何辯論冠軍，卻開啟了兩千年的哲學對話；梵谷生前只賣出一幅畫，卻把一種新的視覺語言留在人間。他們沒有試圖終結遊戲，而是邀請更多人加入。好老師點燃好奇心、好工匠傳下手藝、好父母教會愛與責任——個體有限，遊戲無限。</p>
+<p class="bigquote serif">此刻你的人生正在進行中。<br>從現在開始，你想玩哪種遊戲？</p>
+<p style="margin-top:26px">
+<a class="btn coral" href="https://event.bymyway.com/curated/talent-match-1225/">人才資源合作邀請・一起上桌</a>
+<a class="btn gold" href="https://event.bymyway.com/curated/coachwu/">認識大樹教練</a></p>
+<div class="card" style="text-align:left;max-width:860px;margin:36px auto 0">
+<h3>思想出處</h3>
+<p>詹姆斯・卡斯《有限與無限的遊戲》（1986）；賽門・西奈克《無限賽局》（2019）；影片「如何用無限遊戲思維，徹底改變你的工作與生活？」（懶人讀書）、「為什麼你的人生總像在比賽？」（智慧貓 Wisdom Cat）、「矽谷封神的100頁小書，無限遊戲思維如何改變決策」（肥胖的大腦）。本頁以自己的話詮釋，短引句標明出處。</p>
+</div>
+</div></section>
+</main>
+<footer>
+<div>本網頁由 Muse AI 製作</div>
+<div>出品人 <a href="https://www.bymyway.com/">大樹教練</a></div>
+<div>友善連結 <a href="https://event.bymyway.com/curated/rongtree/">榮樹下</a></div>
+<div><a href="https://event.bymyway.com/curated/skyteam/">顧問師天團・人才軍火庫</a></div>
+</footer>
+<button id="toTop" aria-label="回到頂部">↑</button>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* brand top + burger */
+$('#brandTop').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{if(window.scrollY>2)window.scrollTo({top:0,behavior:'instant'})},700)});
+$('#burger').addEventListener('click',()=>$('#links').classList.toggle('open'));
+$$('#links a').forEach(a=>a.addEventListener('click',()=>$('#links').classList.remove('open')));
+/* progress + toTop + dots */
+const secs=['top','os','lab','cases','dims','sim','diag','declare','join'];
+$('#dots').innerHTML=secs.map(id=>`<a href="#${id}" data-sec="${id}" aria-label="${id}"></a>`).join('');
+addEventListener('scroll',()=>{
+ const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ $('#progress').style.width=(p*100)+'%';
+ $('#toTop').classList.toggle('show',h.scrollTop>700);
+ let cur='top';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id});
+ $$('#dots a').forEach(a=>a.classList.toggle('on',a.dataset.sec===cur));
+},{passive:true});
+$('#toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+/* marquee */
+const mq='市場那麼大，唯有合作拿得下 ∞ 與邊界遊戲 ∞ 失敗是數據點 ∞ 感謝共玩者 ∞ 10 年後還能上桌 ∞ 讓遊戲繼續 ∞ ';
+$('#mq').textContent=mq+mq;
+/* orbit dancers */
+const roles=['教育培訓','品牌行銷','財務顧問','健康產業','餐飲美食','科技新創','法律顧問','設計美學'];
+const cols=['#0b6b63','#ef6a5a','#e9a13b','#2a9d8f','#e76f51','#457b9d','#9b5de5','#f15bb5'];
+$('#orbit').innerHTML=roles.map((r,i)=>{const a=i/8*2*Math.PI;const x=50+50*Math.cos(a),y=50+50*Math.sin(a);
+ return `<div class="dancer" style="left:${x}%;top:${y}%;background:${cols[i]}"><span>${r}</span></div>`}).join('');
+/* typewriter */
+const quotes=['有限遊戲以取勝為目的，無限賽局以延續為目的。','有限像下棋，無限像跳舞。','失敗不是終點，是數據點。','10 年後，你還能不能上桌？','市場那麼大，唯有合作拿得下。'];
+let qi=0;setInterval(()=>{qi=(qi+1)%quotes.length;const el=$('#typewriter');let i=0;el.textContent='';
+ const t=setInterval(()=>{el.textContent=quotes[qi].slice(0,++i);if(i>=quotes[qi].length)clearInterval(t)},55)},4200);
+/* count up (final value in HTML) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ const end=+e.target.dataset.count,t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step);else e.target.textContent=end.toLocaleString()};
+ requestAnimationFrame(step)}),{threshold:.4});
+$$('[data-count]').forEach(el=>io.observe(el));
+/* reveal (JS-only pre state, content visible without JS) */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');rio.unobserve(e.target)}}),{threshold:.08});
+$$('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('pre');rio.observe(el)}});
+/* particles */
+const cv=$('#particles'),ctx=cv.getContext('2d');let W,H,ps=[];
+function sizeCv(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+sizeCv();addEventListener('resize',sizeCv);
+for(let i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:2+Math.random()*4,s:.0004+Math.random()*.0012,c:cols[i%8]});
+(function draw(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=1;
+ ctx.globalAlpha=.55;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r,0,7);ctx.fill()});
+ ctx.globalAlpha=1;requestAnimationFrame(draw)})();
+/* OS switch */
+const osData={
+ fin:{whistle:'哨聲倒數：終場前 10 秒，必須分出勝負！',scenes:[
+  ['工作','季度排名公布，盯著同事的數字，怕被超越。目標是贏下這一季，證明自己。'],
+  ['關係','爭吵時找證據、翻舊帳，一定要對方認輸。贏了辯論，房間剩下冰冷的沉默。'],
+  ['自我','頭銜就是身分：銷冠、名校、百萬年薪。面具戴久了，忘了臉長什麼樣。']]},
+ inf:{whistle:'沒有哨聲。音樂停了換一首，舞伴走了再找一位。',scenes:[
+  ['工作','問的是「我們能不能創造值得做一輩子的價值」，對手是共玩者，客戶才是方向。'],
+  ['關係','先理解、再表達，吵架也是為了讓關係繼續，而不是分出誰對誰錯。'],
+  ['自我','身分保持流動：今天創業者、明天手藝人、後天學生。力量來自內心，不靠標籤。']]}};
+let whistleTimer=null;
+function setOS(mode){
+ const sec=$('#os');sec.classList.toggle('mode-fin',mode==='fin');sec.classList.toggle('mode-inf',mode==='inf');
+ $('#osFin').className=mode==='fin'?'on-fin':'';$('#osInf').className=mode==='inf'?'on-inf':'';
+ $('#osScenes').innerHTML=osData[mode].scenes.map(s=>`<div class="card scene"><span class="tag">${s[0]}</span><p style="margin-top:14px">${s[1]}</p></div>`).join('');
+ clearInterval(whistleTimer);
+ if(mode==='fin'){let n=10;const w=$('#whistle');
+  const tick=()=>{w.textContent=n>0?`終場哨聲倒數 ${n} 秒——必須分出勝負！`:'哨聲響起，比分定格，遊戲結束。';n--;if(n<-1)clearInterval(whistleTimer)};
+  tick();whistleTimer=setInterval(tick,1000);
+ }else $('#whistle').textContent=osData.inf.whistle;
+}
+$('#osFin').addEventListener('click',()=>setOS('fin'));
+$('#osInf').addEventListener('click',()=>setOS('inf'));setOS('inf');
+/* boundary lab */
+let labMode='inf',players=3;
+function drawLab(){
+ const c=$('#labCircle');
+ let r,info;
+ if(labMode==='fin'){r=120;const space=Math.round(300/players);
+  info=`目前 ${players} 位玩家，每人空間指數 ${space}（人越多越擠）`;
+  c.setAttribute('fill','#f7ecec');c.setAttribute('stroke','#a03d3d');
+  $('#labCenter').textContent='一塊餅';$('#labSub').textContent='邊界固定不變';
+ }else{r=Math.min(195,86+players*13);const space=100+(players-3)*18;
+  info=`目前 ${players} 位玩家，每人空間指數 ${space}（邊界跟著長大）`;
+  c.setAttribute('fill','#eaf7f2');c.setAttribute('stroke','#0b6b63');
+  $('#labCenter').textContent='共玩者';$('#labSub').textContent='邊界跟著長大';
+ }
+ c.style.transition='r .8s cubic-bezier(.2,.8,.2,1)';c.setAttribute('r',r);
+ let dots='';for(let i=0;i<players;i++){const a=i/players*2*Math.PI-Math.PI/2;
+  const rr=r*.8;dots+=`<circle cx="${280+rr*Math.cos(a)}" cy="${210+rr*Math.sin(a)}" r="21" fill="${cols[i%8]}"><animate attributeName="r" values="19;24;19" dur="2.4s" repeatCount="indefinite"/></circle>`}
+ $('#labDots').innerHTML=dots;$('#labInfo').textContent=info;
+ $('#labFin').className=labMode==='fin'?'on-fin':'';$('#labInf').className=labMode==='inf'?'on-inf':'';
+}
+$('#labFin').addEventListener('click',()=>{labMode='fin';drawLab()});
+$('#labInf').addEventListener('click',()=>{labMode='inf';drawLab()});
+$('#labAdd').addEventListener('click',()=>{if(players<12)players++;drawLab()});
+$('#labReset').addEventListener('click',()=>{players=3;drawLab()});drawLab();
+/* cases */
+const cases=[
+ ['克里斯汀生同學會','哈佛商學院教授克萊頓・克里斯汀生觀察：同學都是商界精英，20 年後同學會，不少人婚姻破裂、有人甚至入獄。','他們不是輸家，恰恰是有限遊戲的頂級贏家。終點詛咒：登上山頂，山頂上什麼都沒有，快感只來自「即將贏」，贏完就消退，只能找下一個對手，像在跑步機上越跑越快、位置從未改變。'],
+ ['市場部朋友拍故事','大公司市場部，工作就是完成季度銷售指標，頭銜與 KPI 把人框得死死的。','他用業餘時間訪談老工程師，把快被遺忘的創業故事拍成短片放上內部論壇，點燃老員工初心、也讓客戶看見。最後公司專門成立部門，讓他負責企業文化與品牌故事——他沒有在頭銜裡玩，他與邊界遊戲，創造了新遊戲。'],
+ ['米其林廚師','有限廚師的人生目標是米其林三星，照評判標準設計菜品，為維持榮譽戰戰兢兢，菜是做給評委的。','無限廚師只探索食物的可能性、透過美食與食客連結：今天路邊小館，明天進山研究沒人認識的香料。不是追求「天才廚師」的頭銜，而是所作所為讓他成為天才。'],
+ ['SpaceX 與馬斯克','把太空產業玩成打敗波音、空客的有限戰役，價格戰耗盡元氣，死得很快。','他的目標是讓人類成為跨行星物種——一個沒有終點的事業，吸引全世界人才一起參與。這是吸引共玩者的無限賽局。'],
+ ['婚姻辯論','爭吵時用更巧妙的言辭、更確鑿的證據證明自己對、對方錯，終於把對方駁得啞口無言。','你贏了，房間卻瀰漫冰冷的沉默，每次勝利都在消耗信任。婚姻沒有冠軍，它的目的是讓關係持續、讓愛繼續流動。'],
+ ['蘇格拉底與梵谷','用有限計分牌看：蘇格拉底沒贏過辯論冠軍，梵谷生前只賣出一幅畫，兩個人都「輸」了。','用無限視角看：一個開啟兩千年哲學對話，一個留下新的視覺語言。他們沒有終結遊戲，而是邀請更多人加入——這正是文明進步的樣子。']];
+$('#caseGrid').innerHTML=cases.map((c,i)=>`<div class="case card" style="padding:0;border:0;background:none;box-shadow:none" tabindex="0" role="button" aria-label="${c[0]}，點按翻面">
+<div class="inner"><div class="face front card"><span class="tag">有限劇本</span><h3 style="margin-top:12px">${c[0]}</h3><p>${c[1]}</p><p><b>點我看無限破局 →</b></p></div>
+<div class="face back card"><span class="tag">無限破局</span><h3 style="margin-top:12px">${c[0]}</h3><p>${c[2]}</p><p><b>點我翻回正面</b></p></div></div></div>`).join('');
+$$('.case').forEach(el=>{const flip=()=>el.classList.toggle('flipped');
+ el.addEventListener('click',flip);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})});
+/* dimensions */
+const dims=[
+ ['目的','取勝，然後結束遊戲。有人必須贏、有人必須輸。','延續，讓遊戲永遠進行下去，讓更多人參與。'],
+ ['邊界與規則','在邊界內遊戲，規則固定，裁判說了算，違規罰下場。','與邊界遊戲，規則是工具，阻礙延續時就改寫規則。'],
+ ['意外與失敗','將軍思維：計畫精確到分鐘，意外是敵人，失敗是終點、出局。','探險家思維：意外是新大陸，失敗是數據點，告訴你邊界在哪。'],
+ ['身分與頭銜','演員：劇本別人寫，面具當成臉，力量來自頭銜授予者。','詩人與天才：世界自己創造，「我是自己的天才」，力量來自內心。'],
+ ['關係與力量','消耗其他玩家：資源有限，你多一分我少一分，所以恨對手。','被其他玩家滋養：感謝對手陪你玩，關注客戶，邀請共玩者。'],
+ ['時間與死亡','消耗時間：盼下課盼退休，現在是通往未來的工具；恐懼死亡歸零一切。','創造時間：沉浸與連結讓時間豐盈；接受死亡邊界，交出火炬延續遊戲。']];
+$('#dimList').innerHTML=dims.map(d=>`<div class="dim"><div class="dh">${d[0]}</div><div class="df"><b>有限</b><p>${d[1]}</p></div><div class="di"><b>無限</b><p>${d[2]}</p></div></div>`).join('');
+</script>
+<script>
+/* simulation */
+const sims=[
+ ['週日晚上','明天週一，你的心情是？',[['開始焦慮，假期要耗盡了',28,-22],['想想這週想創造什麼',-8,26]]],
+ ['季度 KPI','數字還差一截，你怎麼做？',[['拚命衝刺，先贏下這一季再說',26,-18],['回頭看客戶真正需要什麼',-6,24]]],
+ ['伴侶爭吵','話越說越僵，你的下一步？',[['找證據證明自己是對的',24,-26],['先聽懂對方，讓關係繼續',-10,28]]],
+ ['孩子考試','孩子這次考砸了，你先說什麼？',[['別人家的孩子都考第一名',22,-24],['這次學到了什麼？我們一起看',-8,26]]]];
+let simScore={c:50,f:50},simPicked={};
+function renderSim(){
+ $('#simList').innerHTML=sims.map((s,i)=>`<div class="card" style="margin-bottom:18px"><span class="tag">情境 ${i+1}</span>
+ <h3 style="margin-top:10px">${s[0]}</h3><p>${s[1]}</p>
+ ${s[2].map((o,j)=>`<button type="button" class="choice ${simPicked[i]===j?'sel':''}" data-sim="${i}" data-opt="${j}">${o[0]}</button>`).join('')}</div>`).join('');
+ $$('#simList .choice').forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.sim,j=+b.dataset.opt;
+  if(simPicked[i]!==undefined){const old=sims[i][2][simPicked[i]];simScore.c-=old[1];simScore.f-=old[2]}
+  simPicked[i]=j;simScore.c+=sims[i][2][j][1];simScore.f+=sims[i][2][j][2];renderSim();drawGauges();
+ }));
+}
+function drawGauges(){
+ const c=Math.max(4,Math.min(100,simScore.c)),f=Math.max(4,Math.min(100,simScore.f));
+ $('#gControl').style.width=c+'%';$('#gFlow').style.width=f+'%';
+ const n=Object.keys(simPicked).length;
+ $('#simVerdict').textContent=n<4?`已選 ${n}／4 個情境，繼續選，儀表還會動。`:
+  f>c+25?'判讀：你正在用無限思維玩人生，控制感放下，流動感回來了。':
+  c>f+25?'判讀：你把無限遊戲玩成了有限賽局，贏了每一局，卻越來越累。':
+  '判讀：兩套系統都在你身上運行，關鍵是分清楚哪一場該用哪一套。';
+}
+renderSim();drawGauges();
+/* diagnosis */
+const diagQ=[
+ ['目的','做一件事時，你最在乎？',['贏過別人、拿到名次','讓這件事能長久做下去']],
+ ['邊界規則','規則讓你卡住時，你會？',['照規則拚命表現','想辦法改寫玩法']],
+ ['意外失敗','計畫被意外打亂，你的第一反應？',['焦慮，想把一切拉回原軌','好奇，這會開啟什麼新可能']],
+ ['身分頭銜','頭銜與標籤對你來說？',['是身分證明，必須守住','只是暫時角色，可以流動']],
+ ['關係力量','同行做得很好，你的感覺？',['威脅，資源被分走了','養分，可以一起把餅做大']],
+ ['時間死亡','想到時間有限，你會？',['更急著證明自己不虛此行','想留下能延續下去的東西']]];
+$('#diagForm').innerHTML=diagQ.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q[0]}｜${q[1]}</legend>
+ ${q[2].map((o,j)=>`<label class="opt"><input type="radio" name="dq${i}" value="${j}"> ${o}</label>`).join('')}</fieldset>`).join('');
+function drawRadar(vals,prog){
+ const c=$('#radar'),x=c.getContext('2d'),cx=240,cy=215,R=150;
+ x.clearRect(0,0,480,440);
+ for(let ring=1;ring<=4;ring++){x.beginPath();
+  for(let i=0;i<6;i++){const a=i/6*2*Math.PI-Math.PI/2,rr=R*ring/4;
+   const px=cx+rr*Math.cos(a),py=cy+rr*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}
+  x.closePath();x.strokeStyle='#e5d3ae';x.lineWidth=2;x.stroke()}
+ x.font='900 22px "Noto Sans TC"';x.fillStyle='#083f46';x.textAlign='center';
+ diagQ.forEach((q,i)=>{const a=i/6*2*Math.PI-Math.PI/2;
+  x.fillText(q[0],cx+(R+38)*Math.cos(a),cy+(R+38)*Math.sin(a)+8)});
+ x.beginPath();
+ vals.forEach((v,i)=>{const a=i/6*2*Math.PI-Math.PI/2,rr=R*(0.18+0.82*v)*prog;
+  const px=cx+rr*Math.cos(a),py=cy+rr*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)});
+ x.closePath();x.fillStyle='rgba(11,107,99,.32)';x.fill();x.strokeStyle='#0b6b63';x.lineWidth=4;x.stroke();
+ vals.forEach((v,i)=>{const a=i/6*2*Math.PI-Math.PI/2,rr=R*(0.18+0.82*v)*prog;
+  x.beginPath();x.arc(cx+rr*Math.cos(a),cy+rr*Math.sin(a),8,0,7);x.fillStyle='#ef6a5a';x.fill()});
+}
+drawRadar([.5,.5,.5,.5,.5,.5],1);
+$('#diagBtn').addEventListener('click',()=>{
+ const vals=[];let missing=0;
+ diagQ.forEach((q,i)=>{const sel=document.querySelector(`input[name=dq${i}]:checked`);
+  if(!sel){missing++;vals.push(.5)}else vals.push(+sel.value?1:0.12)});
+ if(missing){$('#diagResult').textContent=`還有 ${missing} 題沒答，答完再畫雷達圖。`;return}
+ const t0=performance.now();
+ (function anim(t){const p=Math.min(1,(t-t0)/1100);drawRadar(vals,1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(anim)})(t0);
+ const score=vals.filter(v=>v>.5).length;
+ $('#diagResult').textContent=score>=5?`無限指數 ${score}／6：你是天生的無限玩家，缺的只是共玩者與場地。`:
+  score>=3?`無限指數 ${score}／6：你兩套系統並行，分清楚哪一場用哪一套，就是你的突破口。`:
+  `無限指數 ${score}／6：你正被有限作業系統驅動，先從一件事開始，把終點改寫成方向。`;
+});
+/* rewrite */
+const rewrites=[
+ ['我要升職加薪','我要持續創造被需要的價值'],
+ ['我要孩子考上好大學','我要和這個生命建立終身的連結'],
+ ['我要打敗所有競爭對手','我要讓更多共玩者一起把市場做大'],
+ ['這篇文章一定要爆款變現','我今天表達了真實的想法嗎'],
+ ['我不能輸，輸了就完了','失敗是數據點，中場休息而已'],
+ ['我要證明我比別人強','我要成為自己的天才']];
+$('#rewriteGrid').innerHTML=rewrites.map(r=>`<div class="card rewrite" tabindex="0" role="button">
+<p class="before" style="font-size:24px;font-weight:700">「${r[0]}」</p>
+<p class="after">→「${r[1]}」</p><p><b>點我改寫</b></p></div>`).join('');
+$$('.rewrite').forEach(el=>{const t=()=>el.classList.toggle('open');
+ el.addEventListener('click',t);el.addEventListener('keydown',e=>{if(e.key==='Enter')t()})});
+/* declaration */
+function makeDeclare(){
+ const name=$('#dName').value.trim()||'一位無限玩家';
+ const game=$('#dGame').value.trim()||'讓合作發生';
+ const who=$('#dWho').value.trim()||'志同道合的共玩者';
+ const why=$('#dWhy').value.trim()||'市場那麼大，唯有合作拿得下';
+ $('#declareCard').innerHTML=`我是 <b>${name}</b>。<br>我玩的遊戲是 <b>${game}</b>，<br>我想邀請 <b>${who}</b> 一起上桌，<br>因為 <b>${why}</b>。<br>失敗只是數據點，意外是新大陸；<br>我不追求終點，我讓遊戲繼續。`;
+}
+$('#dMake').addEventListener('click',makeDeclare);
+['dName','dGame','dWho','dWhy'].forEach(id=>$('#'+id).addEventListener('input',makeDeclare));
+$('#dCopy').addEventListener('click',async()=>{
+ makeDeclare();const text=$('#declareCard').innerText;
+ try{await navigator.clipboard.writeText(text);$('#copyMsg').textContent='宣言已複製，貼給你的共玩者吧。'}
+ catch(e){$('#copyMsg').textContent='複製被瀏覽器擋下，請直接選取宣言卡文字複製。'}
+});
+/* reset all */
+$('#resetAll').addEventListener('click',()=>{
+ simScore={c:50,f:50};simPicked={};renderSim();drawGauges();
+ $$('#diagForm input').forEach(i=>i.checked=false);drawRadar([.5,.5,.5,.5,.5,.5],1);
+ $('#diagResult').textContent='答完六題，這裡會畫出你的雷達圖與判讀。';
+ ['dName','dGame','dWho','dWhy'].forEach(id=>$('#'+id).value='');makeDeclare();$('#copyMsg').textContent='';
+ $$('.rewrite.open').forEach(el=>el.classList.remove('open'));
+ $$('.case.flipped').forEach(el=>el.classList.remove('flipped'));
+ players=3;labMode='inf';drawLab();setOS('inf');
+ $('#resetMsg').textContent='已全部清除，現在是乾淨的新開始——重新選一次你想玩的遊戲。';
+});
+</script>
+<script>
+(function () {
+  var PAT = /(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body, list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+})();
+</script>
+<script src="/static/works-form.js" defer></script>
+</body></html>
