@@ -6,8 +6,8 @@
 <title>無限賽局 — 市場那麼大，唯有合作拿得下</title>
 <meta name="description" content="有限遊戲以取勝為目的，無限賽局以延續為目的。七個互動，帶你把人生從有限賽局切換成無限賽局。">
 <meta property="og:title" content="無限賽局 — 市場那麼大，唯有合作拿得下">
-<meta property="og:description" content="有限像下棋，無限像跳舞。七個互動，測出你的賽局體質，寫下你的無限賽局宣言。">
-<meta property="og:image" content="https://event.bymyway.com/curated/infinite-game/images/img-001.webp">
+<meta property="og:description" content="有限像摔跤，無限像社交。七個互動，測出你的賽局體質，寫下你的無限賽局宣言。">
+<meta property="og:image" content="https://event.bymyway.com/curated/infinite-game/images/v2/hero.webp">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 #curtain svg{width:120px;height:60px;opacity:.9}
 
 /* ---------- hero ---------- */
-.hero{min-height:100vh;min-height:100svh;padding:calc(var(--top) + 40px) 0 60px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(1200px 700px at 78% 30%,rgba(201,161,74,.16),transparent 60%),radial-gradient(900px 600px at 10% 90%,rgba(15,76,74,.10),transparent 60%),var(--paper)}
+.hero{min-height:100vh;min-height:100svh;padding:calc(var(--top) + 40px) 0 60px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(900px 540px at 85% 10%,#ffe3ae,transparent),radial-gradient(760px 500px at 5% 90%,#cdeee6,transparent),#fff8ec}
 #fieldCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;width:100%;max-width:1360px}
 .hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:64px;align-items:center}
@@ -156,7 +156,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .photo img{width:100%;height:100%;object-fit:cover}
 html.js img.fade{opacity:0;transition:opacity .9s var(--ease)}
 html.js img.fade.ok{opacity:1}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:start;position:relative;padding-top:56px}
+.source .wrap{max-width:1440px}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;align-items:start;position:relative;padding-top:56px}
 .timeline::before{content:"";position:absolute;top:18px;left:0;right:0;height:2px;background:var(--line)}
 .timeline .bar{position:absolute;top:18px;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--teal),var(--goldl));transform-origin:left;transform:scaleX(var(--tp,1))}
 .tnode{position:relative}
@@ -164,6 +165,9 @@ html.js img.fade.ok{opacity:1}
 .tnode .yr{font:600 44px/1 var(--latin);color:var(--gold)}
 .tnode h3{font:900 28px/1.35 var(--serif);margin:12px 0 10px}
 .tnode p{margin:0;color:var(--sub)}
+.tnode .face{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 18px 34px -18px rgba(60,40,10,.6);margin-bottom:18px}
+.tnode .en{font-size:20px;color:var(--gold);margin:-4px 0 10px}
+.credit{margin:36px 0 0;font-size:20px;line-height:1.6;color:var(--sub)}
 .quote-card{margin-top:90px;padding:64px 72px;border-radius:36px;background:var(--tealx);color:#f4ead4;position:relative;overflow:hidden}
 .quote-card::before{content:"“";position:absolute;top:-60px;left:30px;font:500 300px/1 var(--latin);color:rgba(201,161,74,.25)}
 .quote-card blockquote{margin:0;font:900 clamp(30px,3.2vw,46px)/1.5 var(--serif);position:relative}
@@ -172,7 +176,7 @@ html.js img.fade.ok{opacity:1}
 /* ---------- OS ---------- */
 .os{transition:background .8s var(--ease)}
 .os.mode-fin{background:#e7e5e1}
-.os.mode-fin::before{content:"";position:absolute;inset:0;opacity:.07;background:repeating-conic-gradient(#1c232b 0 25%,transparent 0 50%) 0 0/120px 120px;pointer-events:none}
+.os.mode-fin::before{content:"";position:absolute;inset:0;opacity:.06;background:repeating-linear-gradient(90deg,#1c232b 0 2px,transparent 2px 96px);pointer-events:none}
 .os.mode-inf{background:var(--paper)}
 .switch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;padding:8px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(0,0,0,.35);margin-bottom:46px}
 .switch button{position:relative;z-index:1;border:0;background:none;cursor:pointer;padding:16px 38px;border-radius:999px;font:700 22px/1 var(--sans);color:var(--sub);transition:color .4s}
@@ -221,39 +225,34 @@ html.js img.fade.ok{opacity:1}
 /* ---------- cases ---------- */
 .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
 .case{perspective:1600px;cursor:pointer;outline:none}
-.case .inner{position:relative;height:100%;transition:transform .9s var(--ease);transform-style:preserve-3d}
+.case .inner{display:grid;height:100%;transition:transform .9s var(--ease);transform-style:preserve-3d}
 .case.flipped .inner{transform:rotateY(180deg)}
+@media (hover:hover) and (pointer:fine){.case:hover .inner{transform:rotateY(180deg)}}
+.case .face{grid-area:1/1;min-width:0}
 .case .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 48px -32px rgba(60,40,10,.45)}
-.case .front{height:100%;display:flex;flex-direction:column}
-.case .front .ph{aspect-ratio:4/3;overflow:hidden;background:var(--c,#2c3a36)}
-.case .front .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.case:hover .front .ph img{transform:scale(1.06)}
+.case .face{height:100%;display:flex;flex-direction:column}
+.case .ph{aspect-ratio:3/2;flex:none;overflow:hidden;background:var(--c,#2c3a36)}
+.case .ph img{width:100%;height:100%;object-fit:cover}
 .case .txt{padding:26px 30px 30px;display:flex;flex-direction:column;gap:6px;flex:1}
 .case h3{font:900 28px/1.35 var(--serif);margin:10px 0 4px}
 .case .txt p{margin:0;color:var(--sub)}
 .case .hint{margin-top:auto !important;padding-top:14px;font-weight:700;color:var(--teal) !important}
-.case .back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(160deg,#103f3c,#0b2826);color:#f1e7d0;padding:34px;overflow:auto;border-color:#0b2826}
+.case .back{transform:rotateY(180deg);background:linear-gradient(160deg,#103f3c,#0b2826);color:#f1e7d0;border-color:#0b2826}
 .case .back .tag{background:rgba(201,161,74,.2);color:#f0d595}
-.case .back p{color:#dfe7e3;margin:12px 0 0}
-.case .back .hint{color:var(--goldl) !important}
+.case .back .txt p{color:#dfe7e3}
 .case:focus-visible .face{box-shadow:0 0 0 4px var(--goldl)}
-/* ㊺ follow cursor */
-.fcur{position:absolute;left:0;top:0;width:118px;height:118px;border-radius:50%;background:var(--ember);color:#fff;display:flex;align-items:center;justify-content:center;font:700 21px/1 var(--sans);pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:5;box-shadow:0 18px 40px -14px rgba(180,70,42,.6)}
-.fcur.on{transform:translate(-50%,-50%) scale(1)}
-.case-grid.cur-on,.case-grid.cur-on .case{cursor:none}
-
 /* ---------- dims ⑱ ---------- */
 .dims{background:var(--tealx);color:#efe6d2;overflow:hidden}
 .dims .eyebrow{color:var(--goldl)}
 .dims .lead{color:#c3d1cc}
 .dims-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
-.wheel{position:relative;width:min(100%,520px);margin:auto}
+.wheel{position:relative;width:min(100%,600px);margin:auto}
 .wheel svg{width:100%;height:auto;display:block;overflow:visible}
-.wheel path.w{fill:rgba(255,255,255,.03);stroke:rgba(201,161,74,.35);stroke-width:1.5;cursor:pointer;transition:fill .4s}
-.wheel path.w:hover{fill:rgba(201,161,74,.12)}
-.wheel path.w.on{fill:rgba(201,161,74,.28)}
+.wheel path.w{fill:rgba(8,28,27,.5);stroke:#0b2826;stroke-width:6;cursor:pointer;transition:fill .4s}
+.wheel path.w:hover,.wheel path.w.on{fill:rgba(8,28,27,.08)}
+.wheel path.w.on{stroke:var(--goldl);stroke-width:4}
 .wheel path.w:focus-visible{outline:none;stroke:#f0d595;stroke-width:3}
-.wheel text{fill:#efe6d2;font:700 20px var(--sans);pointer-events:none}
+.wheel text{fill:#fff;font:900 24px var(--sans);pointer-events:none;paint-order:stroke;stroke:rgba(6,20,19,.8);stroke-width:6px;stroke-linejoin:round}
 .wheel .hub{fill:#0f4c4a;stroke:rgba(201,161,74,.6)}
 .dimcard{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(201,161,74,.25);border-radius:32px;padding:44px;backdrop-filter:blur(4px)}
 .dimcard .k{font:600 26px/1 var(--latin);color:var(--goldl)}
@@ -274,9 +273,11 @@ html.js img.fade.ok{opacity:1}
 
 /* ---------- myth ---------- */
 .myth-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
-.myth{padding:34px 38px;display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-content:start;transition:transform .4s var(--ease),box-shadow .4s}
+.myth{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
 .myth:hover{transform:translateY(-6px);box-shadow:0 34px 60px -34px rgba(60,40,10,.5)}
-.myth h3{font:900 28px/1.35 var(--serif);margin:6px 0 8px}.myth .ul-i{grid-row:span 2}
+.myth .ph{aspect-ratio:16/9;overflow:hidden;background:#2c3a36}.myth .ph img{width:100%;height:100%;object-fit:cover}
+.myth .txt{padding:26px 32px 32px}
+.myth h3{font:900 28px/1.35 var(--serif);margin:0 0 8px}
 .myth p{margin:0;color:var(--sub)}
 .wide-photo{border-radius:36px;overflow:hidden;aspect-ratio:16/7;position:relative;background:#c86d45}
 .wide-photo img{width:100%;height:100%;object-fit:cover}
@@ -284,27 +285,25 @@ html.js img.fade.ok{opacity:1}
 .callout{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:36px 44px;border-radius:30px;background:var(--card);border:1px solid var(--line)}
 .callout .big{font:600 90px/1 var(--latin);color:var(--goldl)}
 .callout p{margin:0;font-size:23px}
-/* ㉘ animated icons */
-.ul-i{width:var(--ul-size,58px);height:var(--ul-size,58px);stroke:var(--teal);fill:none;stroke-width:var(--ul-stroke,1.5);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.ul-i *{transform-box:view-box;transform-origin:12px 12px}
-.ul-rings .a{animation:ulL calc(3s / var(--ul-speed,1)) ease-in-out infinite}.ul-rings .b{animation:ulR calc(3s / var(--ul-speed,1)) ease-in-out infinite}
-@keyframes ulL{50%{transform:translateX(1.2px)}}@keyframes ulR{50%{transform:translateX(-1.2px)}}
-.ul-sprout .lf{animation:ulGrow calc(2.6s / var(--ul-speed,1)) ease-in-out infinite;transform-origin:12px 14px}
-@keyframes ulGrow{50%{transform:scale(1.18) rotate(-6deg)}}
-.ul-spiral path{animation:spin calc(5s / var(--ul-speed,1)) linear infinite}
-.ul-ball .bl{animation:ulBounce calc(1.4s / var(--ul-speed,1)) cubic-bezier(.5,0,.5,1) infinite}
-@keyframes ulBounce{50%{transform:translateY(-3.5px)}}
-.myth:hover .ul-i{--ul-speed:2}
 
 /* ---------- sim ---------- */
-.sim-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
-.simcard{padding:30px 32px;margin-bottom:20px}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch}
+.simcard{padding:30px 34px 34px;display:flex;flex-direction:column}
+.simcard>div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.simtabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:28px}
+.simtabs button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;font:700 21px/1.3 var(--sans);color:var(--sub);cursor:pointer;transition:.3s var(--ease)}
+.simtabs button:hover{border-color:var(--teal2)}
+.simtabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.simnext{margin-top:auto;padding-top:24px}
+.simph{position:relative}
+.simph img{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.simph img.on{opacity:1;transform:none}
 .simcard h3{font:900 28px/1.35 var(--serif);margin:12px 0 4px}
-.simcard>p{margin:0 0 18px;color:var(--sub)}
+.simcard p{margin:0 0 18px;color:var(--sub)}
 .choice{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:16px 22px;margin-top:12px;font:500 21px/1.5 var(--sans);color:var(--ink);cursor:pointer;transition:.3s var(--ease)}
 .choice:hover{border-color:var(--teal2);transform:translateX(4px)}
 .choice.sel{background:var(--teal);border-color:var(--teal);color:#fff}
-.gauge-panel{position:sticky;top:calc(var(--top) + 20px);padding:0;overflow:hidden}
+.gauge-panel{padding:0;overflow:hidden}
 .gauge-panel .photo{border-radius:0;box-shadow:none;--ar:16/9}
 .gauge-body{padding:30px 34px 34px}
 .gauge-body h3{font:900 28px/1.3 var(--serif);margin:0 0 20px}
@@ -319,22 +318,25 @@ html.js img.fade.ok{opacity:1}
 
 /* ---------- diag ---------- */
 .diag{background:var(--paper2)}
-.diag-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
-fieldset.q{border:0;margin:0 0 18px;padding:26px 30px;background:var(--card);border-radius:24px;border:1px solid var(--line)}
-fieldset.q legend{float:left;width:100%;font:900 24px/1.5 var(--serif);margin-bottom:14px;padding:0}
+.diag{padding:80px 0}.diag .wrap{max-width:1500px}.diag .sec-head{margin-bottom:28px}.diag .h2{margin:10px 0 0}
+.diag-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px) minmax(0,1fr);gap:22px;align-items:stretch}
+.dq{display:grid;grid-template-rows:repeat(3,1fr);gap:16px}
+fieldset.q{border:0;margin:0;min-width:0;padding:18px 22px;background:var(--card);border-radius:24px;border:1px solid var(--line)}
+fieldset.q legend{float:left;width:100%;font:900 21px/1.45 var(--serif);margin-bottom:12px;padding:0}
 fieldset.q legend span{color:var(--gold);font:600 28px/1 var(--latin);margin-right:10px}
-.opts{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt span,fieldset.q legend{word-break:normal}
 .opt{position:relative;display:block;cursor:pointer}
 .opt input{position:absolute;opacity:0;pointer-events:none}
-.opt span{display:block;height:100%;padding:16px 20px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-size:21px;line-height:1.5;transition:.3s var(--ease)}
+.opt span{display:block;height:100%;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1.45;transition:.3s var(--ease)}
 .opt:hover span{border-color:var(--teal2)}
 .opt input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}
 .opt input:focus-visible+span{box-shadow:0 0 0 3px var(--goldl)}
-.radar-panel{position:sticky;top:calc(var(--top) + 20px);text-align:center;overflow:hidden}
-.radar-panel .compass{width:130px;height:130px;border-radius:50%;overflow:hidden;margin:-6px auto 8px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4);background:#e9dcc0}
-.radar-panel .compass img{width:100%;height:100%;object-fit:cover;animation:spin 40s linear infinite}
+.radar-panel{text-align:center;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.radar-panel .rh{display:flex;align-items:center;gap:14px}.radar-panel .rh h3{font:900 26px/1.3 var(--serif);margin:0}
+.radar-panel .rh img{width:56px;height:56px;border-radius:50%;object-fit:cover;animation:spin 40s linear infinite}
 #radar{width:100%;max-width:480px;height:auto;margin:0 auto;display:block}
-#diagResult{font:700 23px/1.6 var(--serif);color:var(--teal);margin:10px 0 22px;min-height:3.2em}
+#diagResult{font:700 21px/1.5 var(--serif);color:var(--teal);margin:4px 0 14px;min-height:4.5em}
 #diagResult b{font:600 40px/1 var(--latin);color:var(--ember)}
 
 /* ---------- rewrite ---------- */
@@ -344,14 +346,17 @@ fieldset.q legend span{color:var(--gold);font:600 28px/1 var(--latin);margin-rig
 .banner .in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:0 60px;max-width:760px}
 .banner .h2{margin:12px 0 8px}
 .rw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.rewrite{position:relative;cursor:pointer;padding:30px 32px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .4s var(--ease),background .5s,border-color .5s}
+.rewrite{position:relative;cursor:pointer;padding:26px 28px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;border:0;overflow:hidden;transition:transform .4s var(--ease),background .5s,border-color .5s}
+.rewrite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rewrite::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,24,23,0) 30%,rgba(9,24,23,.9) 82%);transition:background .5s}
+.rewrite>div,.rewrite>p{position:relative;z-index:1}
 .rewrite:hover{transform:translateY(-4px)}
 .rewrite .before{font:900 26px/1.5 var(--serif);margin:0;transition:color .5s}
 .rewrite .before s{text-decoration:none;background:linear-gradient(var(--ember),var(--ember)) 0 55%/0 2px no-repeat;transition:background-size .6s var(--ease)}
-.rewrite .after{font:900 26px/1.5 var(--serif);color:var(--teal);margin:0;max-height:0;opacity:0;transition:max-height .6s var(--ease),opacity .6s,margin .6s}
-.rewrite .hint{margin:16px 0 0;font-weight:700;color:var(--gold);font-size:20px}
-.rewrite.open{background:#eef5f1;border-color:#bcd8cf}
-.rewrite.open .before{color:#93a09c;font-size:22px}
+.rewrite .after{font:900 26px/1.5 var(--serif);color:#ffe2a0;margin:0;max-height:0;opacity:0;transition:max-height .6s var(--ease),opacity .6s,margin .6s}
+.rewrite .hint{margin:10px 0 0;font-weight:700;color:#f0d595;font-size:20px}
+.rewrite.open::after{background:linear-gradient(180deg,rgba(9,40,38,.1) 10%,rgba(9,40,38,.94) 75%)}
+.rewrite.open .before{color:#d3dbd7;font-size:22px}
 .rewrite.open .before s{background-size:100% 2px}
 .rewrite.open .after{max-height:6em;opacity:1;margin-top:10px}
 
@@ -457,12 +462,13 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
- .hero-grid,.dance-grid,.source-top,.os-grid,.lab-grid,.dims-grid,.sim-grid,.diag-grid,.declare-grid,.torch-grid{grid-template-columns:1fr;gap:48px}
+ .hero-grid,.dance-grid,.source-top,.os-grid,.lab-grid,.dims-grid,.sim-grid,.declare-grid,.torch-grid{grid-template-columns:1fr;gap:48px}
  .hero-art{width:min(100%,440px)}
  .case-grid,.rw-grid{grid-template-columns:repeat(2,1fr)}
  .myth-grid{grid-template-columns:repeat(2,1fr)}
  .timeline{grid-template-columns:repeat(2,1fr);row-gap:64px}
- .gauge-panel,.radar-panel,.manifesto{position:relative;top:0}
+ .manifesto{position:relative;top:0}
+ .diag-board{grid-template-columns:1fr 1fr}.radar-panel{grid-column:1/-1;order:3}
  .join-grid{grid-template-columns:1fr}
  .globe-side{min-height:520px}
 }
@@ -476,7 +482,9 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
  .stats{grid-template-columns:1fr 1fr;margin-top:70px}
  .stat{padding:20px 18px}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
  .stat .num{font-size:50px}
- .case-grid,.rw-grid,.myth-grid,.timeline{grid-template-columns:1fr}
+ .case-grid,.rw-grid,.myth-grid,.timeline,.diag-board{grid-template-columns:1fr}
+ .dq{grid-template-rows:none}
+ .myth .txt{padding:22px 24px 26px}
  .timeline::before,.timeline .bar{display:none}
  .tnode{padding-left:34px;border-left:2px solid var(--line)}.tnode::before{top:6px;left:-11px}
  .quote-card{padding:48px 28px}
@@ -484,7 +492,6 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
  .scene{grid-template-columns:1fr;gap:10px}
  .dimpair{grid-template-columns:1fr}
  .dimcard{padding:32px 24px 44px}.dimprog{left:24px;right:24px}
- .opts{grid-template-columns:1fr}
  .banner{aspect-ratio:auto;min-height:440px}
  .banner::after{background:linear-gradient(180deg,rgba(246,240,228,.95) 0%,rgba(246,240,228,.7) 60%,rgba(246,240,228,.2))}
  .banner .in{padding:36px 26px;justify-content:flex-start}
@@ -544,15 +551,9 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
    </div>
    <div class="hero-art">
     <div class="ring" aria-hidden="true"></div>
-    <div class="arch"><img data-slot="IMG-001" src="images/img-001.webp" width="800" height="1000" alt="棋盤在暮色中化開，八位共玩者圍成圓圈起舞" decoding="async"></div>
-    <div class="chip-float">有限像下棋，無限像跳舞<small>音樂停了換一首，舞伴走了再找一位。</small></div>
+    <div class="arch"><img data-slot="IMG-001" src="images/v2/hero.webp" width="800" height="1000" alt="暮色燈籠下的花園聚會，不同行業的人互相問好、握手、聊天" decoding="async"></div>
+    <div class="chip-float">有限像摔跤，無限像社交<small>對人有好奇，探索就不會結束。</small></div>
    </div>
-  </div>
-  <div class="stats" id="stats">
-   <div class="stat"><div class="num"><span class="sr">1986</span><span class="roll" aria-hidden="true" data-roll="1986"></span></div><p>卡斯寫下這本小書</p></div>
-   <div class="stat"><div class="num"><span class="sr">100</span><span class="roll" aria-hidden="true" data-roll="100"></span><em>多頁</em></div><p>薄如詩集</p></div>
-   <div class="stat"><div class="num"><span class="sr">10</span><span class="roll" aria-hidden="true" data-roll="10"></span><em>年後</em></div><p>還能不能上桌</p></div>
-   <div class="stat"><div class="num"><span class="sr">8</span><span class="roll" aria-hidden="true" data-roll="8"></span><em>位</em></div><p>共玩者圍圈起舞</p></div>
   </div>
  </div>
 </section>
@@ -560,17 +561,17 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
 <div class="marquee" id="mq" aria-hidden="true"><div class="track" id="mqTrack"></div></div>
 
 <!-- DANCE -->
-<section class="sec" id="dance" data-nav="一起跳舞">
+<section class="sec" id="dance" data-nav="像社交一樣">
  <div class="wrap dance-grid">
   <div class="orbit-wrap">
    <div class="orbit" id="orbit"></div>
-   <div class="orbit-core"><b>無限賽局</b><span>一起跳舞</span></div>
+   <div class="orbit-core"><b>保持好奇</b><span>一直認識人</span></div>
   </div>
   <div>
-   <span class="eyebrow">有限像下棋，無限像跳舞</span>
-   <h2 class="h2 rise">只要還想跳，<br>舞會就不會結束</h2>
-   <p class="bigquote">音樂停了<em>換一首</em>，舞伴走了<em>再找一位</em>。</p>
-   <p class="lead" style="margin-top:26px">有限遊戲以取勝為目的，無限賽局以延續為目的。圈上的八個行業，不是彼此的對手，而是同一支舞的共玩者。</p>
+   <span class="eyebrow">有限像摔跤，無限像社交</span>
+   <h2 class="h2 rise">只要對人還有好奇，<br>探索就不會結束</h2>
+   <p class="bigquote">緣分不到，就<em>換一個</em>；不同階段，<em>遇見不同的人</em>。</p>
+   <p class="lead" style="margin-top:26px">摔跤要把對方摔出場外，自己才算贏；社交不必打敗任何人，每多認識一個人，世界就多開一扇門。圈上這八件小事，不分行業、不分年紀，只要對生命還懷有希望，今天就能開始。</p>
   </div>
  </div>
 </section>
@@ -589,11 +590,13 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
   </div>
   <div class="timeline" id="timeline">
    <i class="bar" aria-hidden="true"></i>
-   <div class="tnode up"><div class="yr">1986</div><h3>詹姆斯・卡斯</h3><p>紐約大學宗教歷史學教授寫下《有限與無限的遊戲》，沒有行銷、沒有登上暢銷榜，卻被頂尖創業者私下傳閱。</p></div>
-   <div class="tnode up"><div class="yr">推崇</div><h3>凱文・凱利</h3><p>《失控》作者說這是他讀過最重要的五本書之一，改變了他看待生活與宇宙的方式。</p></div>
-   <div class="tnode up"><div class="yr">2019</div><h3>賽門・西奈克</h3><p>《無限賽局》把這套思維帶進企業：商業沒有終點，也沒有最終的贏家。</p></div>
-   <div class="tnode up"><div class="yr">落地</div><h3>大樹教練</h3><p>資訊公開、人人知道也沒用，要先實際操作、有基礎才能玩。BNI 就是那個基礎框架：合作取代競爭，在這個環境裡玩無限遊戲。</p></div>
+   <div class="tnode up"><img class="face" src="images/authors/carse.webp" width="320" height="320" loading="lazy" decoding="async" alt="詹姆斯・卡斯"><div class="yr">1986</div><h3>詹姆斯・卡斯</h3><div class="en">James P. Carse</div><p>紐約大學宗教歷史學教授，寫下《有限與無限的遊戲》。出版後長年安靜，卻在矽谷創業者與思想家之間私下傳閱。</p></div>
+   <div class="tnode up"><img class="face" src="images/authors/brand.webp" width="320" height="320" loading="lazy" decoding="async" alt="史都華・布蘭德"><div class="yr">1999</div><h3>史都華・布蘭德</h3><div class="en">Stewart Brand</div><p>《全球概覽》創辦人。這一年出版談長期思考的著作，用卡斯的觀念寫成最後一章；2005 年邀請卡斯登台演講。</p></div>
+   <div class="tnode up"><img class="face" src="images/authors/kelly.webp" width="320" height="320" loading="lazy" decoding="async" alt="凱文・凱利"><div class="yr">2008</div><h3>凱文・凱利</h3><div class="en">Kevin Kelly</div><p>《連線》雜誌創刊主編。這一年把它列進「改變我一生的書」；2010 年又寫道，它改變了自己對人生與宇宙的看法。</p></div>
+   <div class="tnode up"><img class="face" src="images/authors/sinek.webp" width="320" height="320" loading="lazy" decoding="async" alt="賽門・西奈克"><div class="yr">2019</div><h3>賽門・西奈克</h3><div class="en">Simon Sinek</div><p>因為這本書寫出《無限賽局》，把無限思維帶進企業經營與領導力，成為全球企業家談長期經營的共同語言。</p></div>
+   <div class="tnode up"><img class="face" src="images/authors/bigtree.webp" width="320" height="320" loading="lazy" decoding="async" alt="大樹教練"><div class="yr"><span id="nowYear">2026</span></div><h3>大樹教練</h3><div class="en">從 1999 年到今天</div><p>27 年培訓、6,000 場演講、BNI 13 年，一直在做同一件事：讓合作取代競爭。書上的道理，在這裡長成真實的團隊。</p></div>
   </div>
+  <p class="credit">照片來源：卡斯 Simon &amp; Schuster（作者提供）；布蘭德 Christopher Michel（CC BY 2.0）；凱利 Cmichel67（CC BY-SA 4.0）；西奈克 美國海軍陸戰隊（公眾領域）。</p>
   <div class="quote-card up">
    <blockquote>「有限遊戲的玩家在邊界內遊戲，<br>無限遊戲的玩家與邊界遊戲。」</blockquote>
    <p>——詹姆斯・卡斯《有限與無限的遊戲》。沒有環境，帶著無限思維走進有限世界，只會曲高和寡、沒人跟你玩；先有場地與共玩者，思想才落得了地。</p>
@@ -607,7 +610,7 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
   <div class="sec-head">
    <span class="eyebrow">互動一・人生作業系統</span>
    <h2 class="h2 rise">同一天，切換兩套作業系統</h2>
-   <p class="lead">有限思維為什麼難卸載？因為它給你兩樣東西：確定感（知道自己排第幾）和身份感（冠軍、學霸、百萬年薪的標籤）。切換看看，同一天會變成什麼意義。</p>
+   <p class="lead">有限思維為什麼難卸載？因為它給你兩樣東西：確定感（知道自己排第幾）和身份感（冠軍、學霸、百萬年薪的標籤）。有限模式像一場球賽，哨聲一響，比分定格；無限模式像社交，沒有哨聲，隨時能認識新的人。</p>
   </div>
   <div class="switch" id="osSwitch" data-m="inf" role="group" aria-label="切換作業系統">
    <span class="knob" aria-hidden="true"></span>
@@ -616,11 +619,11 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
   </div>
   <div class="os-grid">
    <div class="os-photo">
-    <img class="p-fin" data-slot="IMG-003" src="images/img-003.webp" width="1000" height="750" loading="lazy" decoding="async" alt="冷色調的棋盤與計時鐘，比賽即將終場">
-    <img class="p-inf" data-slot="IMG-004" src="images/img-004.webp" width="1000" height="750" loading="lazy" decoding="async" alt="暖光舞池中，一群人圍成圓圈自在起舞">
+    <img class="p-fin" data-slot="IMG-003" src="images/v2/os-fin.webp" width="1000" height="667" loading="lazy" decoding="async" alt="籃球賽最後一秒，球員出手投籃，裁判吹響終場哨">
+    <img class="p-inf" data-slot="IMG-004" src="images/v2/os-inf.webp" width="1000" height="667" loading="lazy" decoding="async" alt="陽光下的咖啡座，剛認識的人握手、聊天，邀請新朋友坐下">
    </div>
    <div>
-    <div class="whistle"><i class="dot" aria-hidden="true"></i><span id="whistle">沒有哨聲。音樂停了換一首，舞伴走了再找一位。</span></div>
+    <div class="whistle"><i class="dot" aria-hidden="true"></i><span id="whistle">沒有哨聲。你可以認識任何人，只要對生命還有好奇。</span></div>
     <div class="scenes" id="osScenes"></div>
    </div>
   </div>
@@ -671,9 +674,9 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
   <div class="sec-head c">
    <span class="eyebrow">互動三・經典案例故事館</span>
    <h2 class="h2 rise">六個故事，兩種劇本</h2>
-   <p class="lead" style="margin:auto">點卡片翻面：正面是有限劇本，背面是無限破局。</p>
+   <p class="lead" style="margin:auto">滑鼠移過去就翻面，手機點一下也可以：正面是有限劇本，背面是無限劇本。</p>
   </div>
-  <div class="case-grid" id="caseGrid"><div class="fcur" id="fcur" aria-hidden="true">翻面</div></div>
+  <div class="case-grid" id="caseGrid"></div>
  </div>
 </section>
 
@@ -705,20 +708,20 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
   <figure class="wide-photo" style="margin:0"><img class="fade" data-slot="IMG-012" src="images/img-012.webp" width="1000" height="563" loading="lazy" decoding="async" alt="黃昏的足球場，白線與球門在夕陽下延伸"><figcaption>一場足球賽有終場哨；足球這項運動，沒有。</figcaption></figure>
   <div class="myth-grid">
    <article class="card myth up">
-    <svg class="ul-i ul-rings" viewBox="0 0 24 24" aria-hidden="true"><circle class="a" cx="9" cy="12" r="5"/><circle class="b" cx="15" cy="12" r="5"/></svg>
-    <h3>婚姻辯論賽</h3><p>誰是婚姻的冠軍？沒有。可是我們把婚姻玩成一場場誰對誰錯的辯論，贏了道理、輸了信任——贏下每一場有限戰鬥，正在輸掉名為愛的無限賽局。</p>
+    <div class="ph"><img class="fade" src="images/v2/myth-1.webp" width="1000" height="667" loading="lazy" decoding="async" alt="夫妻在自家客廳各站一座講台，舉著手指辯論"></div>
+    <div class="txt"><h3>婚姻辯論賽</h3><p>誰是婚姻的冠軍？沒有。可是我們把婚姻玩成一場場誰對誰錯的辯論，贏了道理、輸了信任——贏下每一場有限戰鬥，正在輸掉名為愛的無限賽局。</p></div>
    </article>
    <article class="card myth up">
-    <svg class="ul-i ul-sprout" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path class="lf" d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/><path d="M7 21h10"/></svg>
-    <h3>育兒軍備競賽</h3><p>補習、名校、第一名，把孩子當成父母的專案與 KPI。做父母真正的目標，是陪一個生命找到熱愛，建立能持續一生的信任。</p>
+    <div class="ph"><img class="fade" src="images/v2/myth-2.webp" width="1000" height="667" loading="lazy" decoding="async" alt="背著大書包的孩子爬上課本堆成的階梯，父母在旁催促"></div>
+    <div class="txt"><h3>育兒軍備競賽</h3><p>補習、名校、第一名，把孩子當成父母的專案與 KPI。做父母真正的目標，是陪一個生命找到熱愛，建立能持續一生的信任。</p></div>
    </article>
    <article class="card myth up">
-    <svg class="ul-i ul-spiral" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-1 0a1 1 0 1 0 2 0a3 3 0 1 0 -6 0a5 5 0 1 0 10 0a7 7 0 1 0 -14 0"/></svg>
-    <h3>內卷</h3><p>無數人擠在規則僵化、邊界清晰的有限遊戲裡拚命想贏，資源有限、玩家越來越多，只能投入更多時間做重複消耗的事，最後沒有贏家。</p>
+    <div class="ph"><img class="fade" src="images/v2/myth-3.webp" width="1000" height="667" loading="lazy" decoding="async" alt="一大群上班族擠在同一個滾輪裡拚命跑，沒有人前進"></div>
+    <div class="txt"><h3>內卷</h3><p>無數人擠在規則僵化、邊界清晰的有限遊戲裡拚命想贏，資源有限、玩家越來越多，只能投入更多時間做重複消耗的事，最後沒有贏家。</p></div>
    </article>
    <article class="card myth up">
-    <svg class="ul-i ul-ball" viewBox="0 0 24 24" aria-hidden="true"><g class="bl"><circle cx="12" cy="10" r="6"/><path d="M12 7l2.5 1.8-1 3h-3l-1-3z"/></g><path d="M6 21h12"/></svg>
-    <h3>足球賽 vs 足球運動</h3><p>一場足球賽有白線、規則與終場哨，必須分勝負；足球這項運動本身沒有終點，規則不斷演化，只為吸引一代又一代人，讓遊戲更精彩地傳下去。</p>
+    <div class="ph"><img class="fade" src="images/v2/myth-4.webp" width="1000" height="667" loading="lazy" decoding="async" alt="老少在巷子裡開心踢球，還有孩子跑來加入"></div>
+    <div class="txt"><h3>足球賽 vs 足球運動</h3><p>一場足球賽有白線、規則與終場哨，必須分勝負；足球這項運動本身沒有終點，規則不斷演化，只為吸引一代又一代人，讓遊戲更精彩地傳下去。</p></div>
    </article>
   </div>
   <div class="callout up"><span class="big" aria-hidden="true">∞</span><p>商業也一樣：一場價格戰想打敗所有對手，往往耗盡元氣；偉大的公司問的是「我們能不能創造一種值得做一輩子的價值」。貝佐斯說得直接：不關注競爭對手，關注客戶。</p></div>
@@ -731,12 +734,12 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
   <div class="sec-head">
    <span class="eyebrow">互動四・情境模擬</span>
    <h2 class="h2 rise">四個日常瞬間，你怎麼選？</h2>
-   <p class="lead">每選一次，兩支儀表就動一次：短期控制感越滿，生命流動感往往越空。</p>
+   <p class="lead">點情境、選答案，右邊的畫面和儀表就跟著變：短期控制感越滿，生命流動感往往越空。</p>
   </div>
   <div class="sim-grid">
-   <div id="simList"></div>
+   <div class="card simcard"><div class="simtabs" id="simTabs" role="tablist" aria-label="四個情境"></div><div id="simList"></div></div>
    <aside class="card gauge-panel">
-    <div class="photo"><img class="fade" data-slot="IMG-013" src="images/img-013.webp" width="1000" height="750" loading="lazy" decoding="async" alt="週日夜晚，窗前的人影望著城市燈火"></div>
+    <div class="photo simph" id="simPh"><img class="on" data-slot="IMG-013" src="images/img-013.webp" width="1000" height="667" loading="lazy" decoding="async" alt="週日夜晚，窗前的人影望著城市燈火"><img src="images/v2/sim-2.webp" width="1000" height="667" loading="lazy" decoding="async" alt="深夜會議室，主管望著牆上沒達標的長條圖"><img src="images/v2/sim-3.webp" width="1000" height="667" loading="lazy" decoding="async" alt="廚房裡，伴侶背對背、桌上的晚餐涼了"><img src="images/v2/sim-4.webp" width="1000" height="667" loading="lazy" decoding="async" alt="孩子低頭拿著考卷，家長在旁邊坐下"></div>
     <div class="gauge-body">
      <h3>你的雙儀表</h3>
      <div class="g-row"><div class="lb"><span>短期控制感（贏下這一局）</span><span id="gcN">50</span></div><div class="gbar"><i id="gControl" style="width:50%"></i></div></div>
@@ -752,20 +755,20 @@ html.js .up.pre{opacity:0;transform:translateY(40px)}
 <!-- DIAG -->
 <section class="sec diag" id="diag" data-nav="體質診斷">
  <div class="wrap">
-  <div class="sec-head">
+  <div class="sec-head c">
    <span class="eyebrow">互動五・賽局體質診斷</span>
    <h2 class="h2 rise">六道題，測你的賽局體質</h2>
   </div>
-  <div class="diag-grid">
-   <form id="diagForm" onsubmit="return false"></form>
+  <form id="diagForm" class="diag-board" onsubmit="return false">
+   <div class="dq" id="dqL"></div>
    <aside class="card radar-panel">
-    <div class="compass"><img data-slot="IMG-014" src="images/img-014.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="黃銅羅盤，指針指向方向而非終點"></div>
-    <h3 style="font:900 28px/1.3 var(--serif);margin:0">體質雷達圖</h3>
+    <div class="rh"><img data-slot="IMG-014" src="images/img-014.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="黃銅羅盤，指針指向方向而非終點"><h3>體質雷達圖</h3></div>
     <canvas id="radar" width="960" height="880" aria-label="賽局體質雷達圖"></canvas>
     <p id="diagResult">答完六題，這裡會畫出你的雷達圖與判讀。</p>
     <button class="btn ember" id="diagBtn" type="button">畫出我的雷達圖</button>
    </aside>
-  </div>
+   <div class="dq" id="dqR"></div>
+  </form>
  </div>
 </section>
 
@@ -956,13 +959,13 @@ $$('img.fade').forEach(img=>{const ok=()=>img.classList.add('ok');if(img.complet
 $$('[data-roll]').forEach(el=>{
  const s=el.dataset.roll;el.innerHTML=[...s].map((d,i)=>`<span class="stat-digit"><span class="col" style="--end:${20+ +d};--pos:${i}">${Array.from({length:30},(_,k)=>`<span>${k%10}</span>`).join('')}</span></span>`).join('');
 });
-if(!RM){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;sio.unobserve(e.target);const st=e.target;st.dataset.motion='ready';requestAnimationFrame(()=>requestAnimationFrame(()=>{st.dataset.motion='running'}))}),{threshold:.25});sio.observe($('#stats'))}
+
 
 /* ---------- ③ count up helper ---------- */
 function countTo(el,end,dur=1200){if(RM){el.textContent=end;return}const from=+el.textContent||0,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/dur),v=from+(end-from)*(1-Math.pow(1-k,3));el.textContent=Math.round(v);if(k<1)requestAnimationFrame(step);else el.textContent=end};requestAnimationFrame(step)}
 
 /* ---------- ㊹ typewriter with caret ---------- */
-const quotes=['有限遊戲以取勝為目的，無限賽局以延續為目的。','有限像下棋，無限像跳舞。','失敗不是終點，是數據點。','10 年後，你還能不能上桌？','市場那麼大，唯有合作拿得下。'];
+const quotes=['有限遊戲以取勝為目的，無限賽局以延續為目的。','有限像摔跤，無限像社交。','失敗不是終點，是數據點。','10 年後，你還能不能上桌？','市場那麼大，唯有合作拿得下。'];
 (function(){
  const tw=$('#tw'),caret=$('#caret'),sr=$('#twSr');
  function place(){const last=tw.lastElementChild;if(!last){caret.style.setProperty('--cx','26px');caret.style.setProperty('--cy','18px');return}caret.style.setProperty('--cx',(last.offsetLeft+last.offsetWidth+2)+'px');caret.style.setProperty('--cy',(last.offsetTop)+'px')}
@@ -978,9 +981,10 @@ const quotes=['有限遊戲以取勝為目的，無限賽局以延續為目的�
  new IntersectionObserver(es=>es.forEach(e=>$('#mq').classList.toggle('run',e.isIntersecting&&!RM))).observe($('#mq'));})();
 
 /* ---------- orbit ---------- */
-const roles=['教育培訓','品牌行銷','財務顧問','健康產業','餐飲美食','科技新創','法律顧問','設計美學'];
+const roles=['主動問好','認真傾聽','真心分享','互相引薦','保持聯絡','樂於幫忙','隨緣自在','歡迎新人'];
 $('#orbit').innerHTML=roles.map((r,i)=>{const a=i/8*2*Math.PI-Math.PI/2;const x=50+50*Math.cos(a),y=50+50*Math.sin(a);return `<div class="dancer" style="left:${x}%;top:${y}%"><span style="--c:${cols[i]}">${r}</span></div>`}).join('');
 
+$('#nowYear').textContent=new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Taipei'}).format(new Date());
 /* ---------- timeline bar ---------- */
 function timelineBar(){const t=$('#timeline');if(!t)return;const r=t.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.6)));t.style.setProperty('--tp',RM?1:p.toFixed(3))}
 
@@ -1015,7 +1019,7 @@ renderStamps();
 /* ---------- OS ---------- */
 const osData={
  fin:{whistle:'哨聲倒數：終場前 10 秒，必須分出勝負！',scenes:[['工作','季度排名公布，盯著同事的數字，怕被超越。目標是贏下這一季，證明自己。'],['關係','爭吵時找證據、翻舊帳，一定要對方認輸。贏了辯論，房間剩下冰冷的沉默。'],['自我','頭銜就是身分：銷冠、名校、百萬年薪。面具戴久了，忘了臉長什麼樣。']]},
- inf:{whistle:'沒有哨聲。音樂停了換一首，舞伴走了再找一位。',scenes:[['工作','問的是「我們能不能創造值得做一輩子的價值」，對手是共玩者，客戶才是方向。'],['關係','先理解、再表達，吵架也是為了讓關係繼續，而不是分出誰對誰錯。'],['自我','身分保持流動：今天創業者、明天手藝人、後天學生。力量來自內心，不靠標籤。']]}};
+ inf:{whistle:'沒有哨聲。你可以認識任何人，只要對生命還有好奇。',scenes:[['工作','問的是「我們能不能創造值得做一輩子的價值」，對手是共玩者，客戶才是方向。'],['關係','先理解、再表達，吵架也是為了讓關係繼續，而不是分出誰對誰錯。'],['自我','身分保持流動：今天創業者、明天手藝人、後天學生。力量來自內心，不靠標籤。']]}};
 let whistleTimer=null,osTouched=new Set();
 function setOS(mode,user){
  const sec=$('#os');sec.classList.toggle('mode-fin',mode==='fin');sec.classList.toggle('mode-inf',mode==='inf');
@@ -1044,36 +1048,29 @@ $('#labAdd').addEventListener('click',()=>{if(players<12)players++;drawLab();sta
 
 /* ---------- CASES ---------- */
 const cases=[
- ['克里斯汀生同學會','哈佛商學院教授克萊頓・克里斯汀生觀察：同學都是商界精英，20 年後同學會，不少人婚姻破裂、有人甚至入獄。','他們不是輸家，恰恰是有限遊戲的頂級贏家。終點詛咒：登上山頂，山頂上什麼都沒有，快感只來自「即將贏」，贏完就消退，只能找下一個對手，像在跑步機上越跑越快、位置從未改變。','IMG-006','img-006','夜晚聚會的剪影，桌上一座金色獎盃'],
- ['市場部朋友拍故事','大公司市場部，工作就是完成季度銷售指標，頭銜與 KPI 把人框得死死的。','他用業餘時間訪談老工程師，把快被遺忘的創業故事拍成短片放上內部論壇，點燃老員工初心、也讓客戶看見。最後公司專門成立部門，讓他負責企業文化與品牌故事——他沒有在頭銜裡玩，他與邊界遊戲，創造了新遊戲。','IMG-007','img-007','工坊裡，年輕人架著相機訪談一位老工程師'],
- ['米其林廚師','有限廚師的人生目標是<span class="nw">米其林三星</span>，照評判標準設計菜品，為維持榮譽戰戰兢兢，菜是做給評委的。','無限廚師只探索<wbr>食物的可能性、透過美食<wbr>與食客連結：今天<wbr>路邊小館，明天進山研究<wbr>沒人認識的香料。不是追求「天才廚師」的頭銜，而是所作所為讓他成為天才。','IMG-008','img-008','一盤冒著熱氣、撒滿各色香料的料理'],
- ['SpaceX 與馬斯克','把太空產業玩成打敗波音、空客的有限戰役，價格戰耗盡元氣，死得很快。','他的目標是讓人類成為跨行星物種——一個沒有終點的事業，吸引全世界人才一起參與。這是吸引共玩者的無限賽局。','IMG-009','img-009','火箭在星空與地平線之間升空'],
- ['婚姻辯論','爭吵時用更巧妙的言辭、更確鑿的證據證明自己對、對方錯，終於把對方駁得啞口無言。','你贏了，房間卻瀰漫冰冷的沉默，每次勝利都在消耗信任。婚姻沒有冠軍，它的目的是讓關係持續、讓愛繼續流動。','IMG-010','img-010','暖燈下，兩人分坐沙發兩端，其中一人先伸出手'],
- ['蘇格拉底與梵谷','用有限計分牌看：蘇格拉底沒贏過辯論冠軍，梵谷生前只賣出一幅畫，兩個人都「輸」了。','用無限視角看：一個開啟兩千年哲學對話，一個留下新的視覺語言。他們沒有終結遊戲，而是邀請更多人加入——這正是文明進步的樣子。','IMG-011','img-011','古典石柱旁，一朵向日葵被旋轉的筆觸環繞']];
+ ['克里斯汀生同學會','哈佛商學院教授克萊頓・克里斯汀生觀察：同學都是商界精英，20 年後同學會，不少人婚姻破裂、有人甚至入獄。','他們不是輸家，恰恰是有限遊戲的頂級贏家。終點詛咒：登上山頂，山頂上什麼都沒有，快感只來自「即將贏」，贏完就消退，只能找下一個對手，像在跑步機上越跑越快、位置從未改變。','IMG-006','img-006','夜晚聚會的剪影，桌上一座金色獎盃','case-1','二十年後，老同學在家裡圍桌吃飯、真心聊天'],
+ ['市場部朋友拍故事','大公司市場部，工作就是完成季度銷售指標，頭銜與 KPI 把人框得死死的。','他用業餘時間訪談老工程師，把快被遺忘的創業故事拍成短片放上內部論壇，點燃老員工初心、也讓客戶看見。最後公司專門成立部門，讓他負責企業文化與品牌故事——他沒有在頭銜裡玩，他與邊界遊戲，創造了新遊戲。','IMG-007','img-007','工坊裡，年輕人架著相機訪談一位老工程師','case-2','員工一起看老工程師的紀錄片，年輕導演站在一旁微笑'],
+ ['米其林廚師','有限廚師的人生目標是<span class="nw">米其林三星</span>，照評判標準設計菜品，為維持榮譽戰戰兢兢，菜是做給評委的。','無限廚師只探索<wbr>食物的可能性、透過美食<wbr>與食客連結：今天<wbr>路邊小館，明天進山研究<wbr>沒人認識的香料。不是追求「天才廚師」的頭銜，而是所作所為讓他成為天才。','IMG-008','img-008','一盤冒著熱氣、撒滿各色香料的料理','case-3','廚師上山，蹲下聞一株沒人認識的香草'],
+ ['SpaceX 與馬斯克','把太空產業玩成打敗波音、空客的有限戰役，價格戰耗盡元氣，死得很快。','他的目標是讓人類成為跨行星物種——一個沒有終點的事業，吸引全世界人才一起參與。這是吸引共玩者的無限賽局。','IMG-009','img-009','火箭在星空與地平線之間升空','case-4','不同國家的人在紅色星球上一起蓋新家園'],
+ ['婚姻辯論','爭吵時用更巧妙的言辭、更確鑿的證據證明自己對、對方錯，終於把對方駁得啞口無言。','你贏了，房間卻瀰漫冰冷的沉默，每次勝利都在消耗信任。婚姻沒有冠軍，它的目的是讓關係持續、讓愛繼續流動。','IMG-010','img-010','暖燈下，兩人分坐沙發兩端，其中一人先伸出手','case-5','夫妻並肩坐著，牽著手聽對方說話'],
+ ['蘇格拉底與梵谷','用有限計分牌看：蘇格拉底沒贏過辯論冠軍，梵谷生前只賣出一幅畫，兩個人都「輸」了。','用無限視角看：一個開啟兩千年哲學對話，一個留下新的視覺語言。他們沒有終結遊戲，而是邀請更多人加入——這正是文明進步的樣子。','IMG-011','img-011','古典石柱旁，一朵向日葵被旋轉的筆觸環繞','case-6','不同時代的人圍坐，與哲學家對話、看畫家作畫']];
 $('#caseGrid').insertAdjacentHTML('beforeend',cases.map((c,i)=>`<div class="case up" tabindex="0" role="button" aria-pressed="false" aria-label="${c[0]}，點按翻面">
-<div class="inner"><div class="face front"><div class="ph"><img class="fade" data-slot="${c[3]}" src="images/${c[4]}.webp" width="1000" height="750" loading="lazy" decoding="async" alt="${c[5]}"></div><div class="txt"><span><span class="tag fin">有限劇本</span></span><h3>${c[0]}</h3><p>${c[1]}</p><p class="hint">點我看無限破局 →</p></div></div>
-<div class="face back"><span class="tag">無限破局</span><h3>${c[0]}</h3><p>${c[2]}</p><p class="hint">點我翻回正面</p></div></div></div>`).join(''));
-$$('.case').forEach(el=>{const flip=()=>{const f=el.classList.toggle('flipped');el.setAttribute('aria-pressed',f);stamp('case')};el.addEventListener('click',flip);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})});
+<div class="inner"><div class="face front"><div class="ph"><img class="fade" data-slot="${c[3]}" src="images/${c[4]}.webp" width="1000" height="750" loading="lazy" decoding="async" alt="${c[5]}"></div><div class="txt"><span><span class="tag fin">有限劇本</span></span><h3>${c[0]}</h3><p>${c[1]}</p><p class="hint">翻面看無限劇本 →</p></div></div>
+<div class="face back"><div class="ph"><img class="fade" src="images/v2/${c[6]}.webp" width="1000" height="667" loading="lazy" decoding="async" alt="${c[7]}"></div><div class="txt"><span><span class="tag">無限劇本</span></span><h3>${c[0]}</h3><p>${c[2]}</p></div></div></div></div>`).join(''));
+const HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
+$$('.case').forEach(el=>{if(HOVER)el.addEventListener('mouseenter',()=>stamp('case'));const flip=e=>{if(HOVER&&e&&e.type==='click')return;const f=el.classList.toggle('flipped');el.setAttribute('aria-pressed',f);stamp('case')};el.addEventListener('click',flip);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})});
 $$('#caseGrid img.fade').forEach(img=>{const ok=()=>img.classList.add('ok');if(img.complete&&img.naturalWidth)ok();else{img.addEventListener('load',ok);img.addEventListener('error',ok)}});
 $$('#caseGrid .up').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('pre');rio.observe(el)}});
-/* ㊺ follow cursor */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){
- const g=$('#caseGrid'),fc=$('#fcur');let tx=0,ty=0,x=0,y=0,on=false,raf=0;
- const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;fc.style.left=x+'px';fc.style.top=y+'px';if(on||Math.abs(tx-x)>.5)raf=requestAnimationFrame(loop);else raf=0};
- g.addEventListener('mousemove',e=>{const r=g.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;const onCard=!!e.target.closest('.case');
-  if(onCard&&!on){on=true;x=tx;y=ty;fc.classList.add('on');g.classList.add('cur-on')}else if(!onCard&&on){on=false;fc.classList.remove('on');g.classList.remove('cur-on')}
-  fc.textContent=e.target.closest('.case.flipped')?'翻回':'翻面';if(!raf)raf=requestAnimationFrame(loop)});
- g.addEventListener('mouseleave',()=>{on=false;fc.classList.remove('on');g.classList.remove('cur-on')});
-}
-
 /* ---------- ⑱ DIMS wheel ---------- */
 const dims=[['目的','取勝，然後結束遊戲。有人必須贏、有人必須輸。','延續，讓遊戲永遠進行下去，讓更多人參與。'],['邊界與規則','在邊界內遊戲，規則固定，裁判說了算，違規罰下場。','與邊界遊戲，規則是工具，阻礙延續時就改寫規則。'],['意外與失敗','將軍思維：計畫精確到分鐘，意外是敵人，失敗是終點、出局。','探險家思維：意外是新大陸，失敗是數據點，告訴你邊界在哪。'],['身分與頭銜','演員：劇本別人寫，面具當成臉，力量來自頭銜授予者。','詩人與天才：世界自己創造，「我是自己的天才」，力量來自內心。'],['關係與力量','消耗其他玩家：資源有限，你多一分我少一分，所以恨對手。','被其他玩家滋養：感謝對手陪你玩，關注客戶，邀請共玩者。'],['時間與死亡','消耗時間：盼下課盼退休，現在是通往未來的工具；恐懼死亡歸零一切。','創造時間：沉浸與連結讓時間豐盈；接受死亡邊界，交出火炬延續遊戲。']];
 (function(){
- const cx=260,cy=260,R=230,r0=78;let svg=`<svg viewBox="0 0 520 520" role="group" aria-label="六維度模型圖">`;
+ const cx=260,cy=260,R=254,r0=78;let svg=`<svg viewBox="0 0 520 520" role="group" aria-label="六維度模型圖">`;
  dims.forEach((d,i)=>{const a0=(i/6)*2*Math.PI-Math.PI/2-Math.PI/6,a1=a0+Math.PI/3;const p=(a,r)=>`${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}`;
+  const mr=165,mx=cx+mr*Math.cos((a0+a1)/2),my=cy+mr*Math.sin((a0+a1)/2),wd=`M${p(a0,r0)} L${p(a0,R)} A${R} ${R} 0 0 1 ${p(a1,R)} L${p(a1,r0)} A${r0} ${r0} 0 0 0 ${p(a0,r0)}Z`;
+  svg+=`<clipPath id="wc${i}"><path d="${wd}"/></clipPath><g clip-path="url(#wc${i})"><image href="images/v2/dim-${i+1}.webp" x="${(mx-140).toFixed(1)}" y="${(my-140).toFixed(1)}" width="280" height="280" preserveAspectRatio="xMidYMid slice"/></g>`;
   svg+=`<path class="w" tabindex="0" data-i="${i}" aria-label="${d[0]}" d="M${p(a0,r0)} L${p(a0,R)} A${R} ${R} 0 0 1 ${p(a1,R)} L${p(a1,r0)} A${r0} ${r0} 0 0 0 ${p(a0,r0)}Z"/>`;
-  const am=(a0+a1)/2,tr=(R+r0)/2+6;const lines=d[0].length>2?[d[0].slice(0,2),d[0].slice(2)]:[d[0]];
-  svg+=`<text x="${(cx+tr*Math.cos(am)).toFixed(1)}" y="${(cy+tr*Math.sin(am)).toFixed(1)}" text-anchor="middle">${lines.map((l,k)=>`<tspan x="${(cx+tr*Math.cos(am)).toFixed(1)}" dy="${k?24:(lines.length>1?-4:7)}">${l}</tspan>`).join('')}</text>`});
+  const am=(a0+a1)/2,tr=(R+r0)/2+10;const lines=d[0].length>2?[d[0].slice(0,2),d[0].slice(2)]:[d[0]];
+  svg+=`<text x="${(cx+tr*Math.cos(am)).toFixed(1)}" y="${(cy+tr*Math.sin(am)).toFixed(1)}" text-anchor="middle">${lines.map((l,k)=>`<tspan x="${(cx+tr*Math.cos(am)).toFixed(1)}" dy="${k?28:(lines.length>1?-4:7)}">${l}</tspan>`).join('')}</text>`});
  svg+=`<circle class="hub" cx="${cx}" cy="${cy}" r="${r0-8}" stroke-width="1.5"/><path d="M260 260c-9-13-27-13-27 0s18 13 27 0 27-13 27 0-18 13-27 0" fill="none" stroke="#c9a14a" stroke-width="3"/></svg>`;
  $('#wheel').innerHTML=svg;
  $('#dimtabs').innerHTML=dims.map((d,i)=>`<button type="button" role="tab" data-i="${i}">${d[0]}</button>`).join('');
@@ -1093,11 +1090,18 @@ const dims=[['目的','取勝，然後結束遊戲。有人必須贏、有人必
 /* ---------- SIM ---------- */
 const sims=[['週日晚上','明天週一，你的心情是？',[['開始焦慮，假期要耗盡了',28,-22],['想想這週想創造什麼',-8,26]]],['季度 KPI','數字還差一截，你怎麼做？',[['拚命衝刺，先贏下這一季再說',26,-18],['回頭看客戶真正需要什麼',-6,24]]],['伴侶爭吵','話越說越僵，你的下一步？',[['找證據證明自己是對的',24,-26],['先聽懂對方，讓關係繼續',-10,28]]],['孩子考試','孩子這次考砸了，你先說什麼？',[['別人家的孩子都考第一名',22,-24],['這次學到了什麼？我們一起看',-8,26]]]];
 let simScore={c:50,f:50},simPicked={};
+let simCur=0;
 function renderSim(){
- $('#simList').innerHTML=sims.map((s,i)=>`<div class="card simcard"><span class="tag">情境 ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p>${s[2].map((o,j)=>`<button type="button" class="choice ${simPicked[i]===j?'sel':''}" data-sim="${i}" data-opt="${j}" aria-pressed="${simPicked[i]===j}">${o[0]}</button>`).join('')}</div>`).join('');
- $$('#simList .choice').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.sim,j=+b.dataset.opt;
-  if(simPicked[i]!==undefined){const old=sims[i][2][simPicked[i]];simScore.c-=old[1];simScore.f-=old[2]}
-  simPicked[i]=j;simScore.c+=sims[i][2][j][1];simScore.f+=sims[i][2][j][2];renderSim();drawGauges();if(Object.keys(simPicked).length===4)stamp('sim')}));
+ const s=sims[simCur],i=simCur;
+ $('#simTabs').innerHTML=sims.map((t,k)=>`<button type="button" role="tab" data-k="${k}" class="${k===i?'on':''}" aria-selected="${k===i}">${simPicked[k]!==undefined?'✓ ':''}${t[0]}</button>`).join('');
+ $('#simList').innerHTML=`<span class="tag">情境 ${i+1}／4</span><h3>${s[0]}</h3><p>${s[1]}</p>${s[2].map((o,j)=>`<button type="button" class="choice ${simPicked[i]===j?'sel':''}" data-opt="${j}" aria-pressed="${simPicked[i]===j}">${o[0]}</button>`).join('')}<div class="simnext"><button type="button" class="btn ghost" id="simNext">${i<3?'下一個情境 →':'回到第一個情境'}</button></div>`;
+ $$('#simPh img').forEach((m,k)=>m.classList.toggle('on',k===i));
+ const go=k=>{simCur=k;renderSim()};
+ $$('#simTabs button').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.k);$$('#simTabs button')[simCur].focus({preventScroll:true})}));
+ $('#simNext').addEventListener('click',()=>go((i+1)%4));
+ $$('#simList .choice').forEach(b=>b.addEventListener('click',()=>{const j=+b.dataset.opt;
+  if(simPicked[i]!==undefined){const old=s[2][simPicked[i]];simScore.c-=old[1];simScore.f-=old[2]}
+  simPicked[i]=j;simScore.c+=s[2][j][1];simScore.f+=s[2][j][2];renderSim();drawGauges();if(Object.keys(simPicked).length===4)stamp('sim')}));
 }
 function drawGauges(){
  const c=Math.max(4,Math.min(100,simScore.c)),f=Math.max(4,Math.min(100,simScore.f));
@@ -1109,7 +1113,7 @@ renderSim();drawGauges();
 
 /* ---------- DIAG ---------- */
 const diagQ=[['目的','做一件事時，你最在乎？',['贏過別人、拿到名次','讓這件事能長久做下去']],['邊界規則','規則讓你卡住時，你會？',['照規則拚命表現','想辦法改寫玩法']],['意外失敗','計畫被意外打亂，你的第一反應？',['焦慮，想把一切拉回原軌','好奇，這會開啟什麼新可能']],['身分頭銜','頭銜與標籤對你來說？',['是身分證明，必須守住','只是暫時角色，可以流動']],['關係力量','同行做得很好，你的感覺？',['威脅，資源被分走了','養分，可以一起把餅做大']],['時間死亡','想到時間有限，你會？',['更急著證明自己不虛此行','想留下能延續下去的東西']]];
-$('#diagForm').innerHTML=diagQ.map((q,i)=>`<fieldset class="q"><legend><span>0${i+1}</span>${q[0]}｜${q[1]}</legend><div class="opts">${q[2].map((o,j)=>`<label class="opt"><input type="radio" name="dq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('');
+const dqHtml=diagQ.map((q,i)=>`<fieldset class="q"><legend><span>0${i+1}</span>${q[0]}｜${q[1]}</legend><div class="opts">${q[2].map((o,j)=>`<label class="opt"><input type="radio" name="dq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`);$('#dqL').innerHTML=dqHtml.slice(0,3).join('');$('#dqR').innerHTML=dqHtml.slice(3).join('');
 function drawRadar(vals,prog){
  const c=$('#radar'),x=c.getContext('2d'),S=2,cx=240,cy=225,R=150;x.setTransform(S,0,0,S,0,0);x.clearRect(0,0,480,440);
  for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<6;i++){const a=i/6*2*Math.PI-Math.PI/2,rr=R*ring/4;const px=cx+rr*Math.cos(a),py=cy+rr*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.strokeStyle='#e2d4bb';x.lineWidth=1.5;x.stroke()}
@@ -1133,8 +1137,10 @@ $('#diagBtn').addEventListener('click',()=>{
 
 /* ---------- REWRITE ---------- */
 const rewrites=[['我要升職加薪','我要持續創造被需要的價值'],['我要孩子考上好大學','我要和這個生命建立終身的連結'],['我要打敗所有競爭對手','我要讓更多共玩者一起把市場做大'],['這篇文章一定要爆款變現','我今天表達了真實的想法嗎'],['我不能輸，輸了就完了','失敗是數據點，中場休息而已'],['我要證明我比別人強','我要成為自己的天才']];
-$('#rewriteGrid').innerHTML=rewrites.map(r=>`<div class="card rewrite up" tabindex="0" role="button" aria-pressed="false"><div><p class="before"><s>「${r[0]}」</s></p><p class="after">→「${r[1]}」</p></div><p class="hint">點我改寫</p></div>`).join('');
+const rwAlt=['工匠把作品交給感謝的客人', '親子並肩坐在河邊聊天', '攤商把桌子併在一起，變成熱鬧市集', '清晨窗邊，一個人誠實地寫下想法', '中場休息，隊友伸手拉起坐在草地上的球員', '畫室裡，一個人對著鏡中的自己微笑'];
+$('#rewriteGrid').innerHTML=rewrites.map((r,i)=>`<div class="card rewrite up" tabindex="0" role="button" aria-pressed="false"><img class="fade" src="images/v2/rw-${i+1}.webp" width="1000" height="667" loading="lazy" decoding="async" alt="${rwAlt[i]}"><div><p class="before"><s>「${r[0]}」</s></p><p class="after">→「${r[1]}」</p></div><p class="hint">點我改寫</p></div>`).join('');
 $$('.rewrite').forEach(el=>{const t=()=>{const o=el.classList.toggle('open');el.setAttribute('aria-pressed',o);el.querySelector('.hint').textContent=o?'再點一次看原句':'點我改寫';stamp('rw')};el.addEventListener('click',t);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+$$('#rewriteGrid img.fade').forEach(img=>{const ok=()=>img.classList.add('ok');if(img.complete&&img.naturalWidth)ok();else{img.addEventListener('load',ok);img.addEventListener('error',ok)}});
 $$('#rewriteGrid .up').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('pre');rio.observe(el)}});
 
 /* ---------- DECLARE ---------- */
@@ -1161,7 +1167,7 @@ $('#joinForm').addEventListener('submit',e=>{
 
 /* ---------- reset all ---------- */
 $('#resetAll').addEventListener('click',()=>{
- simScore={c:50,f:50};simPicked={};renderSim();drawGauges();
+ simScore={c:50,f:50};simPicked={};simCur=0;renderSim();drawGauges();
  $$('#diagForm input').forEach(i=>i.checked=false);drawRadar([.5,.5,.5,.5,.5,.5],1);$('#diagResult').textContent='答完六題，這裡會畫出你的雷達圖與判讀。';
  ['dName','dGame','dWho','dWhy'].forEach(id=>$('#'+id).value='');makeDeclare();$('#copyMsg').textContent='';
  $$('.rewrite.open').forEach(el=>{el.classList.remove('open');el.querySelector('.hint').textContent='點我改寫'});$$('.case.flipped').forEach(el=>el.classList.remove('flipped'));
@@ -1186,24 +1192,12 @@ function Loop(canvas,init,draw){ // ㊼: stop when hidden/offscreen, half rate o
  if(RM)draw(o,0);return o;
 }
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-/* ㊷ cursor-pushed particle field */
+/* 首屏背景：上一版的彩色光點緩緩上升，不跟滑鼠互動 */
 (function(){
- const hero=$('.hero');let mx=null,my=null;
- hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
- hero.addEventListener('pointerleave',()=>{mx=null});
- if(RM)hero.addEventListener('pointermove',()=>F&&drawF(F,performance.now()/1000),{passive:true});
- let pts=[],cx=0,cy=0;
- function initF(o){const n=(MOBILE()||SLOW||RM)?110:Math.min(2600,Math.round(o.w*o.h/520));const gap=Math.sqrt(o.w*o.h/n);pts=[];
-  for(let y=gap/2;y<o.h;y+=gap)for(let x=gap/2;x<o.w;x+=gap)pts.push({x:x+(Math.random()-.5)*.7*gap,y:y+(Math.random()-.5)*.7*gap,s:Math.random()});cx=o.w*.62;cy=o.h*.45}
- function drawF(o,t){const x=o.ctx,w=o.w,h=o.h,m=Math.min(w,h);x.clearRect(0,0,w,h);
-  let tx,ty,k;if(mx!=null){tx=mx;ty=my;k=.045}else{tx=w*.62+Math.sin(t*.66)*w*.2;ty=h*.45+Math.sin(t*.75)*h*.1;k=.01}
-  cx+=(tx-cx)*k;cy+=(ty-cy)*k;const R=m*(.30+Math.sin(t)*.04+Math.cos(3*t)*.025),bw=m*.16;
-  const buckets=[[],[],[],[]];
-  for(const p of pts){const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;let band=ss(R-2*bw,R,d)-ss(R,R+bw,d);band=band*band;const ux=dx/d,uy=dy/d;
-   const push=band*18,L=2.4+band*9,X=p.x+ux*push,Y=p.y+uy*push;const bi=band>.55?3:band>.25?2:band>.06?1:0;buckets[bi].push(X-ux*L/2,Y-uy*L/2,X+ux*L/2,Y+uy*L/2)}
-  const style=[['rgba(15,76,74,.16)',1.6],['rgba(15,76,74,.38)',2],['rgba(154,115,33,.65)',2.4],['rgba(180,70,42,.85)',2.8]];
-  x.lineCap='round';buckets.forEach((b,i)=>{if(!b.length)return;x.strokeStyle=style[i][0];x.lineWidth=style[i][1];x.beginPath();for(let j=0;j<b.length;j+=4){x.moveTo(b[j],b[j+1]);x.lineTo(b[j+2],b[j+3])}x.stroke()})}
- var F=Loop($('#fieldCv'),initF,drawF);
+ const pc=['#0b6b63','#ef6a5a','#e9a13b','#2a9d8f','#e76f51','#457b9d','#9b5de5','#f15bb5'];let last=0;
+ const ps=Array.from({length:70},(_,i)=>({x:Math.random(),y:Math.random(),r:2+Math.random()*4,s:.024+Math.random()*.072,c:pc[i%8]}));
+ Loop($('#fieldCv'),()=>{},(o,t)=>{const x=o.ctx,dt=last?Math.min(.1,t-last):0;last=t;x.clearRect(0,0,o.w,o.h);x.globalAlpha=.55;
+  for(const p of ps){p.y-=p.s*dt;if(p.y<0)p.y=1;x.fillStyle=p.c;x.beginPath();x.arc(p.x*o.w,p.y*o.h,p.r,0,7);x.fill()}x.globalAlpha=1});
 })();
 /* ⑳ contour / horizon thin lines */
 $$('canvas.fxcv').forEach(cv=>{
