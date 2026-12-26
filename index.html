@@ -22,6 +22,7 @@
 html{font-size:20px;scroll-padding-top:var(--top);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 22px/1.8 var(--sans);overflow-x:clip;word-break:keep-all;line-break:strict;overflow-wrap:break-word}
 .nw{white-space:nowrap}
+.kz{word-break:keep-all !important;overflow-wrap:anywhere}
 h1,h2,h3,p{text-wrap:pretty}
 img{max-width:100%;display:block}
 a{color:var(--teal)}
@@ -1245,7 +1246,7 @@ onScroll();
 <script>
 (function () {
   var PAT = /(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
-  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw],svg,canvas,.typeline,.roll,.btn,button,label';
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw],svg,canvas,.typeline,.roll,.dancer,#declareCard,.btn,button,label';
   function wrapText(node) {
     var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
     var f = document.createDocumentFragment(), last = 0, m;
@@ -1258,19 +1259,58 @@ onScroll();
     f.appendChild(document.createTextNode(t.slice(last)));
     node.parentNode.replaceChild(f, node);
   }
-  var root = document.querySelector('main') || document.body, list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
-  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
-  list.forEach(wrapText);
-  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
-    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
-    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
-    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
-    if (!lastNode) return;
-    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
-    if (v.length <= k) return;
-    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
-    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  // 詞語不拆＋段尾不留孤字；點選後才換上的文字也會自動套用
+  var root = document.querySelector('main') || document.body;
+  var SKIP2 = 'script,style,noscript,textarea,input,select,code,pre,svg,canvas,.typeline,.roll,.dancer,#declareCard,[data-no-nw],[aria-hidden="true"]';
+  var BLK = 'p,li,h1,h2,h3,h4,figcaption,dd,blockquote,legend,.opt span,.choice,#labInfo,#diagResult,#simVerdict,#whistle';
+  var HAN = /[\u4e00-\u9fff]/, WORD = /[\u4e00-\u9fffA-Za-z0-9]/;
+  var sg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  function texts(el, skip) {
+    var o = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(skip)) o.push(n);
+    return o;
+  }
+  function tail(el) {
+    if (el.closest(SKIP2) || el.querySelector('.tail') || el.textContent.trim().length < 8) return;
+    var L = texts(el, SKIP2 + ',.nw'), node = L[L.length - 1]; if (!node) return;
+    var v = node.nodeValue.replace(/\s+$/, ''), cut = v.length - (/[，。、；：！？」』）]$/.test(v) ? 5 : 4);
+    if (cut <= 0) return;
+    if (sg) { var at = 0; for (var it of sg.segment(v)) { if (it.index <= cut) at = it.index; } if (v.length - at <= 8) cut = at; }
+    while (cut > 0 && /[，。、；：！？」』）]/.test(v[cut])) cut--;
+    if (cut <= 0) return;
+    var s = document.createElement('span'); s.className = 'nw tail'; s.textContent = v.slice(cut);
+    node.nodeValue = v.slice(0, cut); node.parentNode.insertBefore(s, node.nextSibling);
+  }
+  function split(node) {
+    var f = document.createDocumentFragment(), prev = '', any = false, ps = node.previousSibling, ns = node.nextSibling;
+    if (ps && ps.nodeType === 1 && ps.classList.contains('nw')) prev = ps.textContent.slice(-1);
+    for (var it of sg.segment(node.nodeValue)) {
+      if (prev && WORD.test(prev) && WORD.test(it.segment[0]) && (HAN.test(prev) || HAN.test(it.segment[0]))) { f.appendChild(document.createElement('wbr')); any = true; }
+      f.appendChild(document.createTextNode(it.segment)); prev = it.segment.slice(-1);
+    }
+    if (ns && ns.nodeType === 1 && ns.classList.contains('nw') && WORD.test(prev) && WORD.test(ns.textContent[0])) { f.appendChild(document.createElement('wbr')); any = true; }
+    var par = node.parentNode; par.classList.add('kz');
+    if (any) par.replaceChild(f, node);
+  }
+  function treat(el) {
+    if (!el.isConnected || el.closest(SKIP2)) return;
+    // 排版容器裡的文字先包成一段，免得切開後變成好幾塊
+    texts(el, SKIP2).forEach(function (n) {
+      var q = n.parentElement;
+      if (!/flex|grid/.test(getComputedStyle(q).display)) return;
+      var s = document.createElement('span'); s.style.cssText = 'all:unset'; q.replaceChild(s, n); s.appendChild(n);
+    });
+    texts(el, SKIP).forEach(wrapText);
+    if (el.matches(BLK)) tail(el);
+    el.querySelectorAll(BLK).forEach(tail);
+    if (sg) texts(el, SKIP2 + ',.nw').forEach(function (n) { if (HAN.test(n.nodeValue)) split(n); });
+  }
+  treat(root);
+  var mo = new MutationObserver(function (ms) {
+    var S = new Set(); ms.forEach(function (m) { S.add(m.target); });
+    S.forEach(treat); mo.takeRecords();
   });
+  mo.observe(root, { childList: true, subtree: true });
 })();
 </script>
 </body>
